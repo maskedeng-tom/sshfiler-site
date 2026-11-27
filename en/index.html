@@ -18,6 +18,7 @@
         <a class="brand" href="index.html"><img src="../assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
         <nav>
           <a href="#ai">With AI</a>
+          <a href="#toolbar">Toolbar</a>
           <a href="#features">Features</a>
           <a href="#pricing">Free and Pro</a>
           <a href="support.html">Support</a>
@@ -43,35 +44,13 @@
             </div>
           </div>
 
-          <div class="demo" role="img" aria-label="A screenshot pasted into SSHFiler is saved in the server's tmp folder, its path is copied, and the path is pasted into Claude Code in Terminal">
-            <div class="win filer" aria-hidden="true">
-              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev-box</em><em class="tab">This Mac</em></div>
-              <div class="filer-body">
-                <div class="side">
-                  <div class="host"><b>dev@dev-box</b>~/work/shop-app</div>
-                  <b>Git</b>main ↑1 · 2 changed
-                  <div style="height:12px"></div>
-                  <b>CPU</b><div class="meter"><span style="width:62%"></span></div>
-                  <b>Memory</b><div class="meter"><span style="width:41%"></span></div>
-                  <b>Storage</b><div class="meter"><span style="width:28%"></span></div>
-                </div>
-                <ul class="tree">
-                  <li><span class="ico"></span>shop-app</li>
-                  <li class="in1"><span class="ico"></span>src<span class="git m">M</span></li>
-                  <li class="in2"><span class="ico f"></span>Cart.tsx<span class="git m">M</span></li>
-                  <li class="in2"><span class="ico f"></span>Header.tsx</li>
-                  <li class="in1"><span class="ico"></span>tmp</li>
-                  <li class="in2 new"><span class="ico f"></span>paste-20261128-103112.png<span class="git u">?</span></li>
-                  <li class="in1"><span class="ico f"></span>package.json</li>
-                  <li class="in1"><span class="ico f"></span>README.md</li>
-                </ul>
-                <div class="toast">Pasted. Path copied</div>
-              </div>
-            </div>
-            <div class="win term" aria-hidden="true">
-              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev@dev-box: ~/work/shop-app</em></div>
-<pre><span class="dim">~/work/shop-app $</span> claude
-<span class="acc">&gt;</span> The cart total wraps and breaks the layout. Fix it
+          <div class="demo">
+            <img class="shot" src="../assets/shots/en-main-image.jpg" width="1280" height="800"
+              alt="SSHFiler: the server's connection, Git and load on the left, the folder tree in the middle, a pasted screenshot in the preview on the right" />
+            <div class="term" role="img" aria-label="Terminal: the pasted image's path given to Claude Code">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dev@dev-box: ~/work/shop-app</span></div>
+<pre aria-hidden="true"><span class="dim">~/work/shop-app $</span> claude
+<span class="acc">&gt;</span> The cart total is out of line. Fix it
   <span class="typed">tmp/paste-20261128-103112.png</span><span class="cursor"></span>
 <span class="after"><span class="dim">● Read the image. Editing src/Cart.tsx…</span></span></pre>
             </div>
@@ -85,92 +64,150 @@
           <p class="section-lead">
             When an AI agent works on your server, files go back and forth all day: a screenshot to show it, the files it changed to check, the app it started to open in a browser. SSHFiler is built so every one of those trips happens in one window.
           </p>
-          <ol class="flow">
+          <ol class="steps">
             <li>
-              <h3>Take a screenshot, press <kbd>⇧⌘V</kbd></h3>
-              <p>The image or files on your clipboard go into the connection's paste folder (say, the project's <code>tmp</code>) with a dated name.</p>
+              <div class="text">
+                <h3>Take a screenshot, press <kbd>⇧⌘V</kbd></h3>
+                <p>The image or files on your clipboard go into the connection's paste folder, named with the date and time like <code>paste-20261128-103112.png</code>, so pastes never collide.</p>
+                <p>The <i class="ico-i i-paste"></i> button in the toolbar does the same.</p>
+              </div>
+              <figure>
+                <img class="shot" src="../assets/shots/en-pasted.jpg" width="1280" height="800" loading="lazy"
+                  alt="The pasted image is selected in the tmp folder; the status bar says Pasted 1 item." />
+                <figcaption>The pasted file is selected and shown in the preview.</figcaption>
+              </figure>
             </li>
             <li>
-              <h3>The path is already copied</h3>
-              <p>After pasting, the file's full or relative path is on your clipboard. Just press <kbd>⌘V</kbd> in the agent's prompt.</p>
-              <div class="sample"><span class="acc">&gt;</span> fix the misaligned header in tmp/paste-20261128-103112.png</div>
+              <div class="text">
+                <h3>The path is already copied</h3>
+                <p>After pasting, the file's full path (or relative path) is on your clipboard. Just press <kbd>⌘V</kbd> in the agent's prompt.</p>
+                <div class="prompt"><span class="acc">&gt;</span> fix the misaligned total in /home/dev/work/shop-app/tmp/paste-20261128-103112.png</div>
+                <p style="margin-top:16px">Which path is copied, and the file name pattern, are in Settings.</p>
+              </div>
+              <figure>
+                <img class="shot narrow-shot" src="../assets/shots/en-settings.png" width="460" height="718" loading="lazy"
+                  alt="Settings: Pasted file name paste-{date}, After pasting, copy Full Path" />
+              </figure>
             </li>
             <li>
-              <h3>Check what changed</h3>
-              <p>The tree shows Git status (modified, added, untracked), so the files the agent touched stand out. Preview them, or open one in your own editor and save it back.</p>
+              <div class="text">
+                <h3>Check what changed</h3>
+                <p>The sidebar shows the Git branch, how many files are staged, modified and untracked, and how far you are ahead of the remote, so you can see at a glance how far the agent got.</p>
+                <p>Select a file to preview it. <kbd>⌘E</kbd> opens it in your own editor; saving writes it back to the server.</p>
+              </div>
+              <figure>
+                <img class="shot" src="../assets/shots/en-main-code.jpg" width="1280" height="800" loading="lazy"
+                  alt="Cart.tsx in the preview; the sidebar lists the file being edited, the Git branch and counts, and the server's CPU and memory" />
+                <figcaption>Files you are editing are listed in the sidebar with their sync state.</figcaption>
+              </figure>
             </li>
             <li>
-              <h3>Open what it started</h3>
-              <p>Paste the URL the server prints, like <code>http://localhost:5173</code>, and SSHFiler forwards the port and opens it in your browser.</p>
+              <div class="text">
+                <h3>Open what it started</h3>
+                <p>When the agent starts a dev server, paste the URL it prints, like <code>http://localhost:5173</code>, into Open URL (<kbd>⇧⌘O</kbd>). SSHFiler forwards the port and opens it in your browser.</p>
+              </div>
+              <figure>
+                <img class="shot natural" src="../assets/shots/en-open-url-sheet.png" width="446" height="172" loading="lazy"
+                  alt="Open URL: http://localhost:5173/ — Forwards localhost:5173 on the server to this Mac." />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>From this folder to Terminal</h3>
+                <p><kbd>⇧⌘T</kbd> logs in to the server in Terminal. The command to go to the folder you were looking at is on the clipboard: after logging in, <kbd>⌘V</kbd> and Return, and start your agent there.</p>
+                <p>Saved passwords are never handed to Terminal.</p>
+              </div>
+              <figure>
+                <img class="shot" src="../assets/shots/en-terminal-hint.jpg" width="1280" height="800" loading="lazy"
+                  alt="The status bar says: After logging in, press ⌘V and Return to go to ~/work/shop-app/tmp." />
+                <figcaption>The status bar tells you what to do next.</figcaption>
+              </figure>
             </li>
           </ol>
+        </div>
+      </section>
 
-          <div class="agents">
-            <div>
-              <h3>From this folder to Terminal</h3>
-              <p><kbd>⇧⌘T</kbd> logs in to the server in Terminal. The command to go to the folder you were looking at is on the clipboard: <kbd>⌘V</kbd>, Return, and start your agent there. Saved passwords are never handed to Terminal.</p>
-            </div>
-            <div>
-              <h3>Your local projects, too</h3>
-              <p>Folders on your Mac open as tabs as well, so an agent running locally gets the same paste-and-path flow and Git view. Drag or copy and paste files between any tabs.</p>
-            </div>
-          </div>
+      <section id="toolbar">
+        <div class="wrap">
+          <h2>Every way in, from the toolbar.</h2>
+          <p class="section-lead">The things you do most have a button at the top of the window and a shortcut.</p>
+          <figure class="strip">
+            <img src="../assets/shots/en-toolbar.png" width="1280" height="70" alt="SSHFiler's tab bar and toolbar" loading="lazy" />
+          </figure>
+          <ul class="tools">
+            <li><i class="ico i-add"></i><b>Add a connection or folder</b><span>+ in the tab bar opens a new connection, a saved one, or a folder on this Mac.</span></li>
+            <li><i class="ico i-settings"></i><b>Settings<kbd>⌘,</kbd></b><span>Appearance, hidden files, the pasted file name and path, apps to open files with, the Terminal app.</span></li>
+            <li><i class="ico i-home"></i><b>Go to Start Folder</b><span>Takes the tree back to the folder you chose for this connection.</span></li>
+            <li><i class="ico i-refresh"></i><b>Refresh</b><span>Reads the open folders again.</span></li>
+            <li><i class="ico i-terminal"></i><b>Open in Terminal<kbd>⇧⌘T</kbd></b><span>Logs in to the server in Terminal. For a local folder, opens that folder.</span></li>
+            <li><i class="ico i-link"></i><b>Open URL<kbd>⇧⌘O</kbd></b><span>Opens a URL on the server in your browser through a port forward.</span></li>
+            <li><i class="ico i-paste"></i><b>Paste to Default Folder<kbd>⇧⌘V</kbd></b><span>Puts the clipboard's image or files in the paste folder and copies the path.</span></li>
+            <li><i class="ico i-preview"></i><b>Show or Hide Preview<kbd>⌥⌘P</kbd></b><span>Opens and closes the preview on the right. Each tab remembers its widths and preview.</span></li>
+          </ul>
         </div>
       </section>
 
       <section id="features">
         <div class="wrap">
           <h2>And everything a file manager should do.</h2>
-          <p class="section-lead">Tabs, a folder tree, a file list and a preview, in three panes. It all runs over SSH (SFTP), so there is nothing to install on the server.</p>
-          <div class="features">
-            <div class="feature">
-              <h3>Files</h3>
-              <ul>
-                <li>Upload and download with drag and drop, with progress</li>
-                <li>Rename, move, copy, delete and create folders</li>
-                <li>Copy between tabs; hover over a tab or folder and it springs open</li>
-                <li>Copy a full or relative path in one click</li>
-              </ul>
+          <p class="section-lead">Tabs, a folder tree and a preview for the files behind SSH (SFTP). There is nothing to install on the server.</p>
+
+          <div class="detail">
+            <div class="wide">
+              <div>
+                <h3>Every file operation, a right-click away</h3>
+                <p>New folder, copy and paste, upload and download, rename, edit, copy the full or relative path, add to Favorites, delete. Drag files in from Finder, or drag them between tabs to copy.</p>
+              </div>
+              <img class="shot" src="../assets/shots/en-context.jpg" width="1280" height="800" loading="lazy"
+                alt="The file context menu: New Folder, Copy, Paste Here, Upload, Edit, Rename, Download, Copy Full Path, Copy Relative Path, Add to Favorites, Open in Terminal, Delete" />
             </div>
+
+            <div class="wide">
+              <div>
+                <h3>Folders on this Mac, in the same window</h3>
+                <p>Add Local Folder… under + opens a folder on your Mac as a tab, with its Git status and this Mac's CPU, GPU, memory and storage. Local tabs don't count toward the free limit, and what you delete goes to the Trash.</p>
+              </div>
+              <img class="shot" src="../assets/shots/en-local.jpg" width="1280" height="800" loading="lazy"
+                alt="A local folder tab: This Mac, the Git branch, and CPU, memory, storage and GPU use" />
+            </div>
+
+            <figure>
+              <img class="shot natural" src="../assets/shots/en-forward-side.png" width="560" height="420" loading="lazy"
+                alt="The sidebar's Port Forwarding with a green dot: 5173 → localhost:5173" />
+              <h3>Port forwarding</h3>
+              <p>Forwards server ports to 127.0.0.1 on your Mac. Running forwards have a green dot; right-click to open one in a browser, edit or delete it.</p>
+            </figure>
+            <figure>
+              <img class="shot natural" src="../assets/shots/en-menubar.png" width="250" height="210" loading="lazy"
+                alt="The menu bar menu: dev-box Connected, the 5173 forward, and the local folder" />
+              <h3>Menu bar</h3>
+              <p>With the window closed, the menu bar still shows your connections and forwards. Choose a connection to bring its tab to the front. It can start at login.</p>
+            </figure>
+          </div>
+
+          <div class="features" style="margin-top:72px">
             <div class="feature">
-              <h3>View and edit</h3>
+              <h3>Connections</h3>
               <ul>
-                <li>Preview text and images without downloading them</li>
-                <li>Open in your editor; saving writes it back to the server</li>
-                <li>If the server copy changed too, you choose which to keep</li>
+                <li>Log in with a password or a private key; pick hosts from <code>~/.ssh/config</code></li>
+                <li>New servers and changed host keys are confirmed by fingerprint first</li>
+                <li>Passwords and passphrases live only in your Keychain</li>
               </ul>
             </div>
             <div class="feature">
               <h3>Git and server status</h3>
               <ul>
-                <li>Branch, commits ahead and behind, and changes in the sidebar</li>
-                <li>CPU, GPU, memory, storage and load average every few seconds (Mac and Linux servers, and this Mac)</li>
+                <li>Branch, commit, staged, modified and untracked counts, commits ahead and behind</li>
+                <li>CPU, GPU, memory, storage and load average every few seconds (macOS and Linux servers, and this Mac)</li>
                 <li>Always shows where a tab is connected (user@host and folder)</li>
               </ul>
             </div>
             <div class="feature">
-              <h3>Port forwarding</h3>
+              <h3>Feels right</h3>
               <ul>
-                <li>Forward server ports to your Mac (listening on 127.0.0.1 only)</li>
-                <li>Paste a URL to fill in the ports and open it in a browser</li>
-                <li>See connections and forwards at a glance in the menu bar</li>
-              </ul>
-            </div>
-            <div class="feature">
-              <h3>Connections</h3>
-              <ul>
-                <li>Log in with a password or a private key</li>
-                <li>Add hosts from <code>~/.ssh/config</code></li>
-                <li>New servers and changed host keys are confirmed by fingerprint first</li>
-                <li>Reconnects by itself when the network drops</li>
-              </ul>
-            </div>
-            <div class="feature">
-              <h3>Privacy</h3>
-              <ul>
-                <li>Passwords and passphrases live only in your Keychain</li>
-                <li>No account, no analytics, no tracking</li>
-                <li>Runs in the App Sandbox; local deletes go to the Trash</li>
+                <li>Each tab remembers its pane widths, preview and scroll position</li>
+                <li>Hover a drag over a tab or folder and it springs open</li>
+                <li>Reconnects by itself. No account, no analytics, no tracking</li>
               </ul>
             </div>
           </div>
