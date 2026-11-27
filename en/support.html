@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support — SSHFiler</title>
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="../assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="../support.html" lang="ja">日本語</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <div class="wrap narrow">
+        <h1>Support</h1>
+        <p class="updated">Getting started, and the usual stumbling blocks.</p>
+
+        <h2>Requirements</h2>
+        <ul>
+          <li>macOS 14 Sonoma or later</li>
+          <li>An SSH server with SFTP (Linux, macOS and others). Server status (CPU, memory and so on) works with macOS and Linux servers.</li>
+        </ul>
+
+        <h2>Add a connection</h2>
+        <ol>
+          <li>Click + in the tab bar and choose New Connection….</li>
+          <li>Enter the host, port and user name, and a password or a private key. Hosts in <code>~/.ssh/config</code> can be picked from the list.</li>
+          <li>The first time you connect, the server's host key fingerprint is shown. Check it, then choose Trust and Connect.</li>
+        </ol>
+        <p class="callout">To try it with another Mac, turn on System Settings → General → Sharing → Remote Login on that Mac.</p>
+
+        <h2>If ~/.ssh can't be read</h2>
+        <p>SSHFiler runs in the App Sandbox, so it needs your permission once to read <code>~/.ssh</code>. In the Add Connection sheet, click Allow Access to ~/.ssh… and choose the <code>.ssh</code> folder.</p>
+
+        <h2>Working with AI agents</h2>
+        <ul>
+          <li>In the app's Settings, set “After pasting, copy” to Full Path or Relative Path. Files you paste with <kbd>⇧⌘V</kbd> then leave their path on the clipboard. The pasted file name pattern (it can include <code>{date}</code>) is in Settings too.</li>
+          <li>The paste folder is set per connection in Connection Settings.</li>
+          <li>After <kbd>⇧⌘T</kbd> logs you in from Terminal, press <kbd>⌘V</kbd> and Return to go to the folder you were looking at.</li>
+        </ul>
+
+        <h2>“The server's key has changed”</h2>
+        <p>Choose Trust the New Key only if you know why, for example the server was replaced or reinstalled. Otherwise, don't connect.</p>
+
+        <h2>Restoring a purchase</h2>
+        <p>To use SSHFiler Pro on another Mac, choose Restore Purchase in the app's Settings. With the same Apple Account there is nothing more to pay.</p>
+
+        <h2>Questions and bug reports</h2>
+        <p>Please use <a href="https://github.com/maskedeng-tom/sshfiler-site/issues">GitHub Issues</a>. Your macOS version, the server's OS, what happened and how to make it happen help a lot. Don't post passwords, host names or anything else you want to keep private.</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="../support.html" lang="ja">日本語</a>
+        </nav>
+        <span class="copy">© 2026 maskedeng</span>
+      </div>
+    </footer>
+  </body>
+</html>

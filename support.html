@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>サポート — SSHFiler</title>
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
+        <nav>
+          <a href="index.html">ホーム</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+          <a href="support.html" aria-current="page">サポート</a>
+          <a href="en/support.html" lang="en">English</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <div class="wrap narrow">
+        <h1>サポート</h1>
+        <p class="updated">使い始めるときのポイントと、よくあるつまずきをまとめています。</p>
+
+        <h2>動作環境</h2>
+        <ul>
+          <li>macOS 14 Sonoma 以降</li>
+          <li>接続先：SFTPが使えるSSHサーバー（Linux、macOS、そのほか）。サーバーの状態の表示はmacOSとLinuxのサーバーに対応しています。</li>
+        </ul>
+
+        <h2>接続先を追加する</h2>
+        <ol>
+          <li>タブバーの「+」から「新しい接続先…」を選びます。</li>
+          <li>ホスト、ポート、ユーザー名と、パスワードまたは秘密鍵を入力します。<code>~/.ssh/config</code> に登録してあるホストは、そこから選んで追加できます。</li>
+          <li>初めて接続するサーバーでは、ホスト鍵の指紋が表示されます。内容を確かめてから「信頼して接続」を押してください。</li>
+        </ol>
+        <p class="callout">Macどうしで試すときは、接続先のMacで「システム設定」→「一般」→「共有」→「リモートログイン」をオンにしてください。</p>
+
+        <h2>~/.ssh を読めないとき</h2>
+        <p>SSHFilerはサンドボックスで動いているため、<code>~/.ssh</code> フォルダを読むには一度だけ許可が必要です。接続先の追加画面で「~/.ssh へのアクセスを許可…」を押し、<code>.ssh</code> フォルダを選んでください。</p>
+
+        <h2>AIエージェントと使う</h2>
+        <ul>
+          <li>アプリの「設定」で「ペースト後にコピーするパス」をフルパスか相対パスにしておくと、<kbd>⇧⌘V</kbd> で貼り付けたファイルのパスがクリップボードに入ります。貼り付けたファイルの名前の形式（<code>{date}</code> を含められます）も「設定」で変えられます。</li>
+          <li>貼り付け先のフォルダは、接続先ごとに「接続設定」で決められます。</li>
+          <li><kbd>⇧⌘T</kbd> でターミナルからログインしたあと、<kbd>⌘V</kbd> と Return を押すと、見ていたフォルダに移動します。</li>
+        </ul>
+
+        <h2>「ホスト鍵が変わった」と表示されたとき</h2>
+        <p>サーバーを入れ替えた、OSを入れ直したなど理由が分かる場合だけ「新しい鍵を信頼する」を選んでください。心当たりがない場合は接続しないでください。</p>
+
+        <h2>購入の復元</h2>
+        <p>別のMacでSSHFiler Proを使うには、アプリの「設定」で「購入を復元」を押してください。同じApple Accountで購入していれば、追加の支払いはありません。</p>
+
+        <h2>お問い合わせ・不具合の報告</h2>
+        <p><a href="https://github.com/maskedeng-tom/sshfiler-site/issues">GitHub Issues</a>にお寄せください。macOSのバージョン、接続先のOS、起きたことと手順を書いていただけると早く調べられます。パスワードやホスト名など、公開したくない情報は書かないでください。</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav>
+          <a href="index.html">ホーム</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+          <a href="support.html" aria-current="page">サポート</a>
+          <a href="en/support.html" lang="en">English</a>
+        </nav>
+        <span class="copy">© 2026 maskedeng</span>
+      </div>
+    </footer>
+  </body>
+</html>

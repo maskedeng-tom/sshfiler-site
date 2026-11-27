@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSHFiler — the SSH file manager for Macs that works alongside your AI agents</title>
+    <meta name="description" content="SSHFiler is a Mac file manager for your servers over SSH. Paste a screenshot and its path is on your clipboard, ready for Claude Code or Codex running on the server." />
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="alternate" hreflang="ja" href="../index.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="../assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
+        <nav>
+          <a href="#ai">With AI</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Free and Pro</a>
+          <a href="support.html">Support</a>
+          <a href="../index.html" lang="ja">日本語</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Hand files to the AI working on your server.</h1>
+            <p class="lead">
+              SSHFiler is a Mac file manager that treats the files behind SSH like a folder on your desk. Paste a screenshot and it lands on the server with its path already on your clipboard, ready to drop into Claude Code or Codex.
+            </p>
+            <div class="cta">
+              <span class="badge" aria-label="Coming soon to the Mac App Store">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.9-1.1-2.9-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+                Coming soon to the Mac App Store
+              </span>
+              <span class="note">Free to use. macOS 14 or later</span>
+            </div>
+          </div>
+
+          <div class="demo" role="img" aria-label="A screenshot pasted into SSHFiler is saved in the server's tmp folder, its path is copied, and the path is pasted into Claude Code in Terminal">
+            <div class="win filer" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev-box</em><em class="tab">This Mac</em></div>
+              <div class="filer-body">
+                <div class="side">
+                  <div class="host"><b>dev@dev-box</b>~/work/shop-app</div>
+                  <b>Git</b>main ↑1 · 2 changed
+                  <div style="height:12px"></div>
+                  <b>CPU</b><div class="meter"><span style="width:62%"></span></div>
+                  <b>Memory</b><div class="meter"><span style="width:41%"></span></div>
+                  <b>Storage</b><div class="meter"><span style="width:28%"></span></div>
+                </div>
+                <ul class="tree">
+                  <li><span class="ico"></span>shop-app</li>
+                  <li class="in1"><span class="ico"></span>src<span class="git m">M</span></li>
+                  <li class="in2"><span class="ico f"></span>Cart.tsx<span class="git m">M</span></li>
+                  <li class="in2"><span class="ico f"></span>Header.tsx</li>
+                  <li class="in1"><span class="ico"></span>tmp</li>
+                  <li class="in2 new"><span class="ico f"></span>paste-20261128-103112.png<span class="git u">?</span></li>
+                  <li class="in1"><span class="ico f"></span>package.json</li>
+                  <li class="in1"><span class="ico f"></span>README.md</li>
+                </ul>
+                <div class="toast">Pasted. Path copied</div>
+              </div>
+            </div>
+            <div class="win term" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev@dev-box: ~/work/shop-app</em></div>
+<pre><span class="dim">~/work/shop-app $</span> claude
+<span class="acc">&gt;</span> The cart total wraps and breaks the layout. Fix it
+  <span class="typed">tmp/paste-20261128-103112.png</span><span class="cursor"></span>
+<span class="after"><span class="dim">● Read the image. Editing src/Cart.tsx…</span></span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="ai">
+        <div class="wrap">
+          <h2>Every round trip with your agent, within reach.</h2>
+          <p class="section-lead">
+            When an AI agent works on your server, files go back and forth all day: a screenshot to show it, the files it changed to check, the app it started to open in a browser. SSHFiler is built so every one of those trips happens in one window.
+          </p>
+          <ol class="flow">
+            <li>
+              <h3>Take a screenshot, press <kbd>⇧⌘V</kbd></h3>
+              <p>The image or files on your clipboard go into the connection's paste folder (say, the project's <code>tmp</code>) with a dated name.</p>
+            </li>
+            <li>
+              <h3>The path is already copied</h3>
+              <p>After pasting, the file's full or relative path is on your clipboard. Just press <kbd>⌘V</kbd> in the agent's prompt.</p>
+              <div class="sample"><span class="acc">&gt;</span> fix the misaligned header in tmp/paste-20261128-103112.png</div>
+            </li>
+            <li>
+              <h3>Check what changed</h3>
+              <p>The tree shows Git status (modified, added, untracked), so the files the agent touched stand out. Preview them, or open one in your own editor and save it back.</p>
+            </li>
+            <li>
+              <h3>Open what it started</h3>
+              <p>Paste the URL the server prints, like <code>http://localhost:5173</code>, and SSHFiler forwards the port and opens it in your browser.</p>
+            </li>
+          </ol>
+
+          <div class="agents">
+            <div>
+              <h3>From this folder to Terminal</h3>
+              <p><kbd>⇧⌘T</kbd> logs in to the server in Terminal. The command to go to the folder you were looking at is on the clipboard: <kbd>⌘V</kbd>, Return, and start your agent there. Saved passwords are never handed to Terminal.</p>
+            </div>
+            <div>
+              <h3>Your local projects, too</h3>
+              <p>Folders on your Mac open as tabs as well, so an agent running locally gets the same paste-and-path flow and Git view. Drag or copy and paste files between any tabs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="wrap">
+          <h2>And everything a file manager should do.</h2>
+          <p class="section-lead">Tabs, a folder tree, a file list and a preview, in three panes. It all runs over SSH (SFTP), so there is nothing to install on the server.</p>
+          <div class="features">
+            <div class="feature">
+              <h3>Files</h3>
+              <ul>
+                <li>Upload and download with drag and drop, with progress</li>
+                <li>Rename, move, copy, delete and create folders</li>
+                <li>Copy between tabs; hover over a tab or folder and it springs open</li>
+                <li>Copy a full or relative path in one click</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>View and edit</h3>
+              <ul>
+                <li>Preview text and images without downloading them</li>
+                <li>Open in your editor; saving writes it back to the server</li>
+                <li>If the server copy changed too, you choose which to keep</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>Git and server status</h3>
+              <ul>
+                <li>Branch, commits ahead and behind, and changes in the sidebar</li>
+                <li>CPU, GPU, memory, storage and load average every few seconds (Mac and Linux servers, and this Mac)</li>
+                <li>Always shows where a tab is connected (user@host and folder)</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>Port forwarding</h3>
+              <ul>
+                <li>Forward server ports to your Mac (listening on 127.0.0.1 only)</li>
+                <li>Paste a URL to fill in the ports and open it in a browser</li>
+                <li>See connections and forwards at a glance in the menu bar</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>Connections</h3>
+              <ul>
+                <li>Log in with a password or a private key</li>
+                <li>Add hosts from <code>~/.ssh/config</code></li>
+                <li>New servers and changed host keys are confirmed by fingerprint first</li>
+                <li>Reconnects by itself when the network drops</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>Privacy</h3>
+              <ul>
+                <li>Passwords and passphrases live only in your Keychain</li>
+                <li>No account, no analytics, no tracking</li>
+                <li>Runs in the App Sandbox; local deletes go to the Trash</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="wrap narrow">
+          <h2>Start free. Go Pro when you need more.</h2>
+          <p class="section-lead">Every feature is in the free version. Only how many you can keep open at once differs.</p>
+          <table class="plans">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Free</th><th scope="col">SSHFiler Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Connections open in tabs</td><td>Up to 2</td><td class="pro">Unlimited</td></tr>
+              <tr><td>Port forwards</td><td>1 per connection</td><td class="pro">Unlimited</td></tr>
+              <tr><td>Saved connections</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Local folder tabs</td><td>Unlimited (not counted)</td><td>Unlimited</td></tr>
+              <tr><td>Everything else</td><td>All of it</td><td>All of it</td></tr>
+              <tr><td>Features to come</td><td>—</td><td class="pro">Included</td></tr>
+            </tbody>
+          </table>
+          <p class="plans-note">Pro is a one-time in-app purchase, not a subscription. Restore it on any Mac with the same Apple Account.</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="wrap narrow">
+          <h2>Questions</h2>
+          <dl class="faq">
+            <dt>Do I need to install anything on the server?</dt>
+            <dd>No. If you can log in with SSH, it works. Server status is read with commands the OS already has.</dd>
+            <dt>Do I need to set up anything for Claude Code or Codex?</dt>
+            <dd>No. SSHFiler puts the file in place and copies its path; you paste it into the agent as usual. It works with any agent or editor.</dd>
+            <dt>Which servers are supported?</dt>
+            <dd>Any SSH server with SFTP for files and port forwarding. Server status (CPU, memory and so on) works with macOS and Linux servers.</dd>
+            <dt>Where are my passwords stored?</dt>
+            <dd>Only in your Mac's Keychain. They are never sent anywhere. See the <a href="privacy.html">privacy policy</a>.</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="../index.html" lang="ja">日本語</a>
+        </nav>
+        <span class="copy">© 2026 maskedeng</span>
+      </div>
+    </footer>
+  </body>
+</html>

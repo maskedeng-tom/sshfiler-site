@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSHFiler — サーバーのAIと一緒に使う、Mac用SSHファイルマネージャ</title>
+    <meta name="description" content="SSHFilerは、SSHでサーバーのファイルを扱うMac用のファイルマネージャです。スクリーンショットを貼るとパスがコピーされ、サーバーで動くClaude CodeやCodexにそのまま渡せます。" />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="alternate" hreflang="en" href="en/index.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
+        <nav>
+          <a href="#ai">AIと使う</a>
+          <a href="#features">機能</a>
+          <a href="#pricing">無料版とPro</a>
+          <a href="support.html">サポート</a>
+          <a href="en/index.html" lang="en">English</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1><span class="ph">サーバーで働くAIに、</span><span class="ph">ファイルを手渡す</span><span class="ph">Macアプリ。</span></h1>
+            <p class="lead">
+              SSHFilerは、SSHの向こうのファイルを手元のフォルダのように扱えるファイルマネージャです。スクリーンショットを貼れば、サーバーに置かれてパスがクリップボードに。Claude CodeやCodexのプロンプトに、そのまま貼り付けられます。
+            </p>
+            <div class="cta">
+              <span class="badge" aria-label="Mac App Storeで近日公開">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.9-1.1-2.9-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+                Mac App Storeで近日公開
+              </span>
+              <span class="note">無料で使えます。macOS 14以降</span>
+            </div>
+          </div>
+
+          <div class="demo" role="img" aria-label="SSHFilerにスクリーンショットを貼り付けると、サーバーのtmpフォルダに保存されてパスがコピーされ、ターミナルのClaude Codeにそのパスを貼り付けている様子">
+            <div class="win filer" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev-box</em><em class="tab">このMac</em></div>
+              <div class="filer-body">
+                <div class="side">
+                  <div class="host"><b>dev@dev-box</b>~/work/shop-app</div>
+                  <b>Git</b>main ↑1　変更 2
+                  <div style="height:12px"></div>
+                  <b>CPU</b><div class="meter"><span style="width:62%"></span></div>
+                  <b>メモリ</b><div class="meter"><span style="width:41%"></span></div>
+                  <b>ストレージ</b><div class="meter"><span style="width:28%"></span></div>
+                </div>
+                <ul class="tree">
+                  <li><span class="ico"></span>shop-app</li>
+                  <li class="in1"><span class="ico"></span>src<span class="git m">M</span></li>
+                  <li class="in2"><span class="ico f"></span>Cart.tsx<span class="git m">M</span></li>
+                  <li class="in2"><span class="ico f"></span>Header.tsx</li>
+                  <li class="in1"><span class="ico"></span>tmp</li>
+                  <li class="in2 new"><span class="ico f"></span>paste-20261128-103112.png<span class="git u">?</span></li>
+                  <li class="in1"><span class="ico f"></span>package.json</li>
+                  <li class="in1"><span class="ico f"></span>README.md</li>
+                </ul>
+                <div class="toast">ペーストしました。パスをコピーしました</div>
+              </div>
+            </div>
+            <div class="win term" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><em class="tab">dev@dev-box: ~/work/shop-app</em></div>
+<pre><span class="dim">~/work/shop-app $</span> claude
+<span class="acc">&gt;</span> カートの合計が折り返して崩れてる。直して
+  <span class="typed">tmp/paste-20261128-103112.png</span><span class="cursor"></span>
+<span class="after"><span class="dim">● 画像を読み込みました。src/Cart.tsx を修正します…</span></span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="ai">
+        <div class="wrap">
+          <h2><span class="ph">AIエージェントとの往復が、</span><span class="ph">手の届く距離に。</span></h2>
+          <p class="section-lead">
+            サーバーの上でAIに作業を任せると、画面を見せたり、書き換わったファイルを確かめたり、立ち上がった画面をブラウザで開いたりと、ファイルのやり取りが何度も起きます。SSHFilerは、その往復をすべて同じウインドウで済ませるために作っています。
+          </p>
+          <ol class="flow">
+            <li>
+              <h3>見せたい画面を撮って <kbd>⇧⌘V</kbd></h3>
+              <p>クリップボードの画像やファイルを、接続先ごとに決めた「貼り付け先」（たとえばプロジェクトの <code>tmp</code>）に、日付入りの名前で置きます。</p>
+            </li>
+            <li>
+              <h3>パスはもうコピー済み</h3>
+              <p>貼り付けたあと、ファイルのフルパスか相対パスがクリップボードに入ります。エージェントのプロンプトで <kbd>⌘V</kbd> するだけです。</p>
+              <div class="sample"><span class="acc">&gt;</span> この画面のずれを直して tmp/paste-20261128-103112.png</div>
+            </li>
+            <li>
+              <h3>書き換わったファイルを確かめる</h3>
+              <p>ツリーにGitの状態（変更・追加・未追跡）が出るので、AIが触ったファイルがひと目で分かります。プレビューで中身を見て、手元のエディタで開いて直すこともできます。</p>
+            </li>
+            <li>
+              <h3>起動した画面をブラウザで</h3>
+              <p>サーバーが表示した <code>http://localhost:5173</code> のようなURLを貼ると、ポート転送をつないでブラウザで開きます。</p>
+            </li>
+          </ol>
+
+          <div class="agents">
+            <div>
+              <h3>そのフォルダから、すぐターミナルへ</h3>
+              <p><kbd>⇧⌘T</kbd> で、いま見ているフォルダの接続先にターミナルでログインします。移動のコマンドがコピーされているので、<kbd>⌘V</kbd> と Return でそのフォルダに入り、そのままエージェントを起動できます。保存したパスワードをターミナルに渡すことはありません。</p>
+            </div>
+            <div>
+              <h3>手元のプロジェクトも同じ画面で</h3>
+              <p>Macのフォルダもタブとして開けます。手元で動かしているエージェントにも、同じように画像を渡し、Gitの状態を見ながら作業できます。タブの間はドラッグやコピー＆ペーストでファイルを行き来できます。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="wrap">
+          <h2><span class="ph">ファイルマネージャとしての基本も、</span><span class="ph">ひととおり。</span></h2>
+          <p class="section-lead">タブ、フォルダツリー、ファイル一覧、プレビューの3ペイン。通信はSSH（SFTP）なので、サーバーには何も入れる必要がありません。</p>
+          <div class="features">
+            <div class="feature">
+              <h3>ファイル操作</h3>
+              <ul>
+                <li>ドラッグ＆ドロップでアップロード・ダウンロード（進捗表示つき）</li>
+                <li>名前の変更、移動、コピー、削除、フォルダの作成</li>
+                <li>タブの間でコピー。タブやフォルダの上で待つと開きます</li>
+                <li>フルパス・相対パスをワンクリックでコピー</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>見る・直す</h3>
+              <ul>
+                <li>テキストや画像を、ダウンロードせずにプレビュー</li>
+                <li>手元のエディタで開き、保存するとサーバーに書き戻し</li>
+                <li>サーバー側でも変更されていたら、どちらを残すか選べます</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>Gitとサーバーの状態</h3>
+              <ul>
+                <li>ブランチ、先行・遅れのコミット数、変更の数をサイドバーに</li>
+                <li>CPU、GPU、メモリ、ストレージ、ロードアベレージを数秒ごとに表示（macとLinuxのサーバー、このMac）</li>
+                <li>どこにつながっているか（ユーザー@ホスト、フォルダ）をいつも表示</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>ポート転送</h3>
+              <ul>
+                <li>サーバーのポートを手元に転送（127.0.0.1でだけ待ち受け）</li>
+                <li>URLを貼るとポートが入り、ブラウザで開けます</li>
+                <li>メニューバーから、接続と転送の状態がひと目で分かります</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>接続</h3>
+              <ul>
+                <li>パスワードと秘密鍵でログイン</li>
+                <li><code>~/.ssh/config</code> のホストを読み込んで追加</li>
+                <li>初めてのサーバーや鍵が変わったサーバーは、指紋を確かめてから接続</li>
+                <li>回線が切れても自動で再接続</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>プライバシー</h3>
+              <ul>
+                <li>パスワードとパスフレーズはMacのキーチェーンにだけ保存</li>
+                <li>アカウント登録なし、解析なし、追跡なし</li>
+                <li>Appサンドボックスで動作。ローカルの削除はゴミ箱へ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="wrap narrow">
+          <h2><span class="ph">無料で始めて、</span><span class="ph">足りなくなったらPro。</span></h2>
+          <p class="section-lead">機能はすべて無料版で使えます。違うのは、同時に開いておける数だけです。</p>
+          <table class="plans">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">無料版</th><th scope="col">SSHFiler Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>タブで同時に開く接続先</td><td>2つまで</td><td class="pro">無制限</td></tr>
+              <tr><td>ポート転送</td><td>接続先ごとに1つ</td><td class="pro">無制限</td></tr>
+              <tr><td>保存しておける接続先</td><td>無制限</td><td>無制限</td></tr>
+              <tr><td>ローカルフォルダのタブ</td><td>無制限（数に含めません）</td><td>無制限</td></tr>
+              <tr><td>そのほかの機能</td><td>すべて</td><td>すべて</td></tr>
+              <tr><td>今後追加される機能</td><td>—</td><td class="pro">使えます</td></tr>
+            </tbody>
+          </table>
+          <p class="plans-note">Proはアプリ内の買い切りです。サブスクリプションではありません。購入は、同じApple AccountのほかのMacでも復元できます。</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="wrap narrow">
+          <h2>よくある質問</h2>
+          <dl class="faq">
+            <dt>サーバーに何かインストールする必要はありますか？</dt>
+            <dd>ありません。SSHでログインできれば使えます。サーバーの状態の表示も、OSに最初から入っているコマンドだけで読み取ります。</dd>
+            <dt>Claude Code や Codex と連携する設定は必要ですか？</dt>
+            <dd>いりません。SSHFilerはファイルを置いてパスをコピーするところまでを受け持ち、エージェントにはいつもどおり貼り付けるだけです。どのエージェントやエディタとも組み合わせられます。</dd>
+            <dt>対応しているサーバーは？</dt>
+            <dd>SFTPが使えるSSHサーバーなら、ファイル操作とポート転送が使えます。CPUやメモリなどの状態の表示は、macOSとLinuxのサーバーに対応しています。</dd>
+            <dt>パスワードはどこに保存されますか？</dt>
+            <dd>お使いのMacのキーチェーンにだけ保存されます。外部に送ることはありません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav>
+          <a href="privacy.html">プライバシーポリシー</a>
+          <a href="support.html">サポート</a>
+          <a href="en/index.html" lang="en">English</a>
+        </nav>
+        <span class="copy">© 2026 maskedeng</span>
+      </div>
+    </footer>
+  </body>
+</html>
