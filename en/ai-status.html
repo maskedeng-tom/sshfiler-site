@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI status in tabs — SSHFiler</title>
+    <meta name="description" content="Show what Claude Code is doing on each server in SSHFiler's tabs. With hooks, show your own words and colours, such as “Needs approval” or “Done”." />
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="alternate" hreflang="ja" href="../ai-status.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="../assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="../ai-status.html" lang="ja">日本語</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <div class="wrap narrow">
+        <h1>AI status in tabs</h1>
+        <p class="updated">When Claude Code is working on several servers, the tabs show which ones are busy and which are waiting for you.</p>
+
+        <h2>Turning it on</h2>
+        <ol>
+          <li>In the app's Settings, turn on “Show AI status in tabs”.</li>
+          <li>Tabs get a second line with the status of the Claude Code running in the tab's folder. Tabs with no Claude Code show just their name.</li>
+        </ol>
+        <p>A tab picks up Claude Code running in its folder, in a folder inside it, or in a folder that contains it. When there are several, it shows the one closest to the tab's folder.</p>
+        <p class="callout">Local folder tabs read the <code>~/.claude</code> folder on this Mac, which needs your permission once. Choose the <code>.claude</code> folder in the panel that appears. To allow it later, use “Allow Access to ~/.claude…” in Settings.</p>
+
+        <h2>Without any setup</h2>
+        <p>The tab shows the status Claude Code records, as it is:</p>
+        <ul>
+          <li><code>busy</code>: replying. Shown in a colour that flows from blue to purple.</li>
+          <li><code>idle</code>: waiting for your input.</li>
+          <li>Anything else (such as <code>shell</code>): shown as Claude Code records it.</li>
+        </ul>
+        <p>This record is internal to Claude Code and may change between versions.</p>
+
+        <h2>Your own words and colours, with hooks</h2>
+        <p>With Claude Code <a href="https://code.claude.com/docs/en/hooks">hooks</a>, you choose what the tab says and in which colour, such as “Needs approval” or “Done”. A status from hooks takes priority over the one Claude Code records. Set up these two things on the server.</p>
+
+        <h3>1. A script that writes the status</h3>
+        <p>Save it as <code>~/.claude/sshfiler-status.sh</code>. It needs no <code>jq</code>, so it runs on any server.</p>
+<pre><code>#!/bin/sh
+# Writes the status SSHFiler shows in its tab. Usage: sshfiler-status.sh TEXT [COLOR]
+# Without TEXT, removes the status. Does not affect Claude Code.
+dir="$HOME/.claude/sshfiler-status"
+name=$(printf '%s' "$CLAUDE_PROJECT_DIR" | tr '/' '_')
+mkdir -p "$dir" 2&gt;/dev/null
+if [ -z "$1" ]; then
+  rm -f "$dir/$name.json"
+else
+  printf '{"cwd":"%s","text":"%s","color":"%s"}\n' \
+    "$CLAUDE_PROJECT_DIR" "$1" "${2:-gray}" &gt; "$dir/$name.json" 2&gt;/dev/null
+fi
+exit 0</code></pre>
+
+        <h3>2. The hooks</h3>
+        <p>Add <code>hooks</code> to <code>~/.claude/settings.json</code> (if it already has <code>hooks</code>, add these to it).</p>
+<pre><code>{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh Working working &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Notification": [
+      { "matcher": "permission_prompt",
+        "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 'Needs approval' red &gt;/dev/null 2&gt;&amp;1" }] },
+      { "matcher": "idle_prompt",
+        "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 'Waiting for input' orange &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh Done green &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh &gt;/dev/null 2&gt;&amp;1" }] }
+    ]
+  }
+}</code></pre>
+        <p>Change the words and colours as you like. The output goes to <code>/dev/null</code> so that nothing from the hooks reaches Claude Code.</p>
+
+        <h3>Colours</h3>
+        <ul>
+          <li>Names: <code>red</code> <code>orange</code> <code>yellow</code> <code>green</code> <code>blue</code> <code>purple</code> <code>gray</code></li>
+          <li><code>working</code>: the same blue-to-purple flow as <code>busy</code></li>
+          <li><code>#RRGGBB</code>, for example <code>#E5484D</code></li>
+        </ul>
+        <p>Anything else is shown in grey.</p>
+
+        <h2>How it works</h2>
+        <ul>
+          <li>Each project's status is one JSON file in <code>~/.claude/sshfiler-status/</code>: <code>{"cwd": "folder", "text": "words", "color": "colour"}</code>. Files you write yourself in this shape are shown too.</li>
+          <li>A file left behind after Claude Code exits is not shown unless Claude Code is running in that folder.</li>
+          <li>When you stop a reply with Esc, the Stop hook does not run, so the tab may keep saying “Working” until your next prompt or the “Waiting for input” notification.</li>
+          <li>SSHFiler reads the status every 5 seconds, so a change can take a moment to appear.</li>
+          <li>SSHFiler only reads these files. It never writes anything on the server.</li>
+        </ul>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="../ai-status.html" lang="ja">日本語</a>
+        </nav>
+        <span class="copy">© 2026 maskedeng</span>
+      </div>
+    </footer>
+  </body>
+</html>

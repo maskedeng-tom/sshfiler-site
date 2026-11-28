@@ -244,6 +244,9 @@ h3 { font-size: 19px; line-height: 1.45; margin: 0 0 8px; }
 .page h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.3; margin: 0 0 8px; }
 .page .updated { color: var(--muted); margin: 0 0 40px; font-size: 15px; }
 .page h2 { font-size: 22px; margin: 44px 0 10px; }
+.page h3 { font-size: 17px; margin: 28px 0 8px; }
+.page pre { margin: 12px 0 16px; padding: 14px 16px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; line-height: 1.55; }
+.page pre code { font-size: inherit; }
 .page p, .page li { color: var(--ink); }
 .page ul, .page ol { padding-left: 1.3em; }
 .page li + li { margin-top: 6px; }
