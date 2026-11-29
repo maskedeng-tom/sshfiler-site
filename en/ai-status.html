@@ -42,7 +42,9 @@
         <ul>
           <li><code>busy</code>: replying. Shown in a colour that flows from blue to purple.</li>
           <li><code>idle</code>: waiting for your input.</li>
-          <li>Anything else (such as <code>shell</code>): shown as Claude Code records it.</li>
+          <li><code>shell</code>: waiting on a shell it started in the background. Shown in the same blue-to-purple flow as <code>busy</code>.</li>
+          <li><code>waiting</code>: waiting for you, such as a permission prompt or a question. Shown in orange.</li>
+          <li>Anything else: shown as Claude Code records it.</li>
         </ul>
         <p>This record is internal to Claude Code and may change between versions.</p>
 
@@ -56,21 +58,29 @@
         </ul>
 
         <h2>Your own words and colours, with hooks</h2>
-        <p>With Claude Code <a href="https://code.claude.com/docs/en/hooks">hooks</a>, you choose what the tab says and in which colour, such as “Needs approval” or “Done”. A status from hooks takes priority over the one Claude Code records. Set up these two things on the server.</p>
+        <p>With Claude Code <a href="https://code.claude.com/docs/en/hooks">hooks</a>, you choose what the tab says and in which colour, such as “Needs approval” or “Done”. A status from hooks takes priority over the one Claude Code records. Set up steps 1 and 2 on the server, and step 3 as well for Codex.</p>
 
         <h3>1. A script that writes the status</h3>
         <p>Save it as <code>~/.claude/sshfiler-status.sh</code>. It needs no <code>jq</code>, so it runs on any server.</p>
 <pre><code>#!/bin/sh
 # Writes the status SSHFiler shows in its tab. Usage: sshfiler-status.sh TEXT [COLOR]
-# Without TEXT, removes the status. Does not affect Claude Code.
-dir="$HOME/.claude/sshfiler-status"
-name=$(printf '%s' "$CLAUDE_PROJECT_DIR" | tr '/' '_')
+# Without TEXT, removes the status. For Codex, run it with SSHFILER_AGENT=codex.
+agent="${SSHFILER_AGENT:-claude}"
+if [ "$agent" = claude ]; then
+  cwd="${CLAUDE_PROJECT_DIR:-$PWD}"
+else
+  # Codex passes the session's folder as "cwd" in the JSON on stdin.
+  [ -t 0 ] || cwd=$(grep -o '"cwd" *: *"[^"]*"' | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')
+  cwd="${cwd:-$PWD}"
+fi
+dir="$HOME/.$agent/sshfiler-status"
+name=$(printf '%s' "$cwd" | tr '/' '_')
 mkdir -p "$dir" 2&gt;/dev/null
 if [ -z "$1" ]; then
   rm -f "$dir/$name.json"
 else
-  printf '{"cwd":"%s","text":"%s","color":"%s"}\n' \
-    "$CLAUDE_PROJECT_DIR" "$1" "${2:-gray}" &gt; "$dir/$name.json" 2&gt;/dev/null
+  printf '{"cwd":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
+    "$cwd" "$1" "${2:-gray}" "$agent" &gt; "$dir/$name.json" 2&gt;/dev/null
 fi
 exit 0</code></pre>
 
@@ -97,10 +107,41 @@ exit 0</code></pre>
 }</code></pre>
         <p>Change the words and colours as you like. The output goes to <code>/dev/null</code> so that nothing from the hooks reaches Claude Code.</p>
 
+        <h3>3. Codex hooks</h3>
+        <p>Codex has <a href="https://developers.openai.com/codex/hooks">hooks</a> too, and the same script shows its status. Save the script above as <code>~/.codex/sshfiler-status.sh</code> as well, and add this to <code>~/.codex/hooks.json</code> (if it already has hooks, add these to it).</p>
+<pre><code>{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh Working working &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "PermissionRequest": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 'Needs approval' red &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh Working working &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh Done green &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Interrupt": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh Interrupted gray &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh &gt;/dev/null 2&gt;&amp;1" }] }
+    ]
+  }
+}</code></pre>
+        <ul>
+          <li>Codex runs hooks only after you review and trust them. Open <code>/hooks</code> in Codex and trust them (in the desktop app, Settings &gt; Hooks).</li>
+          <li><code>PermissionRequest</code> sets “Needs approval”, and once you allow it, the tool finishing (<code>PostToolUse</code>) sets “Working” again. When you stop a reply with Esc, <code>Interrupt</code> sets “Interrupted”.</li>
+          <li>Codex has no hook for waiting for input, so after a reply the tab keeps saying “Done”.</li>
+          <li>The status files go in <code>~/.codex/sshfiler-status/</code>. They are shown only while Codex is running and the folder's conversation was updated within 24 hours. A status from hooks takes priority over <code>codex - busy</code> and the like.</li>
+        </ul>
+
         <h3>Colours</h3>
         <ul>
           <li>Names: <code>red</code> <code>orange</code> <code>yellow</code> <code>green</code> <code>blue</code> <code>purple</code> <code>gray</code></li>
-          <li><code>working</code>: the same blue-to-purple flow as <code>busy</code></li>
+          <li><code>working</code>: the same blue-to-purple flow as <code>busy</code> and <code>shell</code></li>
           <li><code>#RRGGBB</code>, for example <code>#E5484D</code></li>
         </ul>
         <p>Anything else is shown in grey.</p>

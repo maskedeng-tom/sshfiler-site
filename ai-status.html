@@ -42,7 +42,9 @@
         <ul>
           <li><code>busy</code>：返答中。青から紫へ流れる色で表示します。</li>
           <li><code>idle</code>：入力を待っています。</li>
-          <li>そのほか（<code>shell</code> など）：Claude Codeの記録のとおりに出します。</li>
+          <li><code>shell</code>：バックグラウンドで起動したシェルの終了を待っています。<code>busy</code> と同じ、青から紫へ流れる色で表示します。</li>
+          <li><code>waiting</code>：許可や質問への回答など、あなたの操作を待っています。オレンジで表示します。</li>
+          <li>そのほか：Claude Codeの記録のとおりに出します。</li>
         </ul>
         <p>この記録はClaude Codeの内部のもので、バージョンによって変わることがあります。</p>
 
@@ -56,21 +58,29 @@
         </ul>
 
         <h2>hooksで、好きな文字と色を出す</h2>
-        <p>Claude Codeの<a href="https://code.claude.com/docs/en/hooks">hooks</a>を使うと、「許可待ち」「完了」のように、出す文字と色を自分で決められます。hooksの状態は、設定なしの状態より優先して表示されます。サーバーで次の2つを用意します。</p>
+        <p>Claude Codeの<a href="https://code.claude.com/docs/en/hooks">hooks</a>を使うと、「許可待ち」「完了」のように、出す文字と色を自分で決められます。hooksの状態は、設定なしの状態より優先して表示されます。サーバーで次の1と2を用意します。Codexでも使うときは、3も用意します。</p>
 
         <h3>1. 状態を書き出すスクリプト</h3>
         <p><code>~/.claude/sshfiler-status.sh</code> として保存します。<code>jq</code> などは使わないので、どのサーバーでも動きます。</p>
 <pre><code>#!/bin/sh
 # SSHFilerのタブに出す状態を書き出す。使い方: sshfiler-status.sh 文字 [色]
-# 文字を省くと、状態を消す。Claude Codeの動きには影響しない。
-dir="$HOME/.claude/sshfiler-status"
-name=$(printf '%s' "$CLAUDE_PROJECT_DIR" | tr '/' '_')
+# 文字を省くと、状態を消す。Codexでは SSHFILER_AGENT=codex を付けて動かす。
+agent="${SSHFILER_AGENT:-claude}"
+if [ "$agent" = claude ]; then
+  cwd="${CLAUDE_PROJECT_DIR:-$PWD}"
+else
+  # Codex passes the session's folder as "cwd" in the JSON on stdin.
+  [ -t 0 ] || cwd=$(grep -o '"cwd" *: *"[^"]*"' | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')
+  cwd="${cwd:-$PWD}"
+fi
+dir="$HOME/.$agent/sshfiler-status"
+name=$(printf '%s' "$cwd" | tr '/' '_')
 mkdir -p "$dir" 2&gt;/dev/null
 if [ -z "$1" ]; then
   rm -f "$dir/$name.json"
 else
-  printf '{"cwd":"%s","text":"%s","color":"%s"}\n' \
-    "$CLAUDE_PROJECT_DIR" "$1" "${2:-gray}" &gt; "$dir/$name.json" 2&gt;/dev/null
+  printf '{"cwd":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
+    "$cwd" "$1" "${2:-gray}" "$agent" &gt; "$dir/$name.json" 2&gt;/dev/null
 fi
 exit 0</code></pre>
 
@@ -97,10 +107,41 @@ exit 0</code></pre>
 }</code></pre>
         <p>文字と色は自由に変えられます。出力を <code>/dev/null</code> に捨てているのは、hooksの出力がClaude Codeに渡らないようにするためです。</p>
 
+        <h3>3. Codexのhooks</h3>
+        <p>Codexにも<a href="https://developers.openai.com/codex/hooks">hooks</a>があり、同じスクリプトで状態を出せます。上のスクリプトを <code>~/.codex/sshfiler-status.sh</code> にも保存し、<code>~/.codex/hooks.json</code> に次のように書きます（すでにあるときは、中身を足してください）。</p>
+<pre><code>{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 作業中 working &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "PermissionRequest": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 許可待ち red &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 作業中 working &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 完了 green &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "Interrupt": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 中断 gray &gt;/dev/null 2&gt;&amp;1" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh &gt;/dev/null 2&gt;&amp;1" }] }
+    ]
+  }
+}</code></pre>
+        <ul>
+          <li>Codexのhooksは、確認して信頼するまで動きません。書いたあと、Codexで <code>/hooks</code> を開いて信頼してください（デスクトップアプリでは「設定」の「Hooks」）。</li>
+          <li><code>PermissionRequest</code> で「許可待ち」にし、許可したあとツールが動き終わった時点（<code>PostToolUse</code>）で「作業中」に戻します。Escで止めたときは <code>Interrupt</code> で「中断」になります。</li>
+          <li>Codexには入力待ちを知らせるhooksがないので、返答が終わると「完了」のままになります。</li>
+          <li>状態のファイルは <code>~/.codex/sshfiler-status/</code> に置かれます。Codexが動いていて、そのフォルダの会話が24時間以内に更新されているときだけ表示します。hooksの状態は、設定なしの <code>codex - busy</code> などより優先されます。</li>
+        </ul>
+
         <h3>色の書き方</h3>
         <ul>
           <li>名前：<code>red</code> <code>orange</code> <code>yellow</code> <code>green</code> <code>blue</code> <code>purple</code> <code>gray</code></li>
-          <li><code>working</code>：<code>busy</code> と同じ、青から紫へ流れる色</li>
+          <li><code>working</code>：<code>busy</code> や <code>shell</code> と同じ、青から紫へ流れる色</li>
           <li><code>#RRGGBB</code>：たとえば <code>#E5484D</code></li>
         </ul>
         <p>そのほかの値はグレーになります。</p>
