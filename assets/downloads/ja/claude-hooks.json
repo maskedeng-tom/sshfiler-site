@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 作業中 working >/dev/null 2>&1" }] }
+    ],
+    "Notification": [
+      { "matcher": "permission_prompt",
+        "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 許可待ち red >/dev/null 2>&1" }] },
+      { "matcher": "idle_prompt",
+        "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 入力待ち orange >/dev/null 2>&1" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh 完了 green >/dev/null 2>&1" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/sshfiler-status.sh >/dev/null 2>&1" }] }
+    ]
+  }
+}

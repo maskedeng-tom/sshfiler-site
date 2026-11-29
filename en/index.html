@@ -173,6 +173,12 @@
 
         <h5>1. A script that writes the status</h5>
         <p>Save it as <code>~/.claude/sshfiler-status.sh</code>. It needs no <code>jq</code>, so it runs on any server.</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.claude/sshfiler-status.sh</span>
+    <button class="code-btn code-copy" type="button" data-done="Copied">Copy</button>
+    <a class="code-btn" href="../assets/downloads/en/sshfiler-status.sh" download="sshfiler-status.sh">Download</a>
+  </div>
 <pre><code>#!/bin/sh
 # Writes the status SSHFiler shows in its tab. Usage: sshfiler-status.sh TEXT [COLOR]
 # Without TEXT, removes the status. For Codex, run it with SSHFILER_AGENT=codex.
@@ -194,9 +200,16 @@ else
     "$cwd" "$1" "${2:-gray}" "$agent" &gt; "$dir/$name.json" 2&gt;/dev/null
 fi
 exit 0</code></pre>
+</div>
 
         <h5>2. The hooks</h5>
         <p>Add <code>hooks</code> to <code>~/.claude/settings.json</code> (if it already has <code>hooks</code>, add these to it).</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">Add to ~/.claude/settings.json</span>
+    <button class="code-btn code-copy" type="button" data-done="Copied">Copy</button>
+    <a class="code-btn" href="../assets/downloads/en/claude-hooks.json" download="claude-hooks.json">Download</a>
+  </div>
 <pre><code>{
   "hooks": {
     "UserPromptSubmit": [
@@ -216,10 +229,17 @@ exit 0</code></pre>
     ]
   }
 }</code></pre>
+</div>
         <p>Change the words and colours as you like. The output goes to <code>/dev/null</code> so that nothing from the hooks reaches Claude Code.</p>
 
         <h5>3. Codex hooks</h5>
         <p>Codex has <a href="https://developers.openai.com/codex/hooks">hooks</a> too, and the same script shows its status. Save the script above as <code>~/.codex/sshfiler-status.sh</code> as well, and add this to <code>~/.codex/hooks.json</code> (if it already has hooks, add these to it).</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.codex/hooks.json</span>
+    <button class="code-btn code-copy" type="button" data-done="Copied">Copy</button>
+    <a class="code-btn" href="../assets/downloads/en/codex-hooks.json" download="hooks.json">Download</a>
+  </div>
 <pre><code>{
   "hooks": {
     "UserPromptSubmit": [
@@ -242,6 +262,7 @@ exit 0</code></pre>
     ]
   }
 }</code></pre>
+</div>
         <ul>
           <li>Codex runs hooks only after you review and trust them. Open <code>/hooks</code> in Codex and trust them (in the desktop app, Settings &gt; Hooks).</li>
           <li><code>PermissionRequest</code> sets “Needs approval”, and once you allow it, the tool finishing (<code>PostToolUse</code>) sets “Working” again. When you stop a reply with Esc, <code>Interrupt</code> sets “Interrupted”.</li>
@@ -405,5 +426,6 @@ exit 0</code></pre>
         <span class="copy">© 2026 maskedeng</span>
       </div>
     </footer>
+    <script src="../assets/copy.js" defer></script>
   </body>
 </html>

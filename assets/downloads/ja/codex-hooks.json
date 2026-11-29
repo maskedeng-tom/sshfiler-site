@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 作業中 working >/dev/null 2>&1" }] }
+    ],
+    "PermissionRequest": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 許可待ち red >/dev/null 2>&1" }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 作業中 working >/dev/null 2>&1" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 完了 green >/dev/null 2>&1" }] }
+    ],
+    "Interrupt": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh 中断 gray >/dev/null 2>&1" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "SSHFILER_AGENT=codex sh ~/.codex/sshfiler-status.sh >/dev/null 2>&1" }] }
+    ]
+  }
+}

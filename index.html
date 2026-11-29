@@ -173,6 +173,12 @@
 
         <h5>1. 状態を書き出すスクリプト</h5>
         <p><code>~/.claude/sshfiler-status.sh</code> として保存します。<code>jq</code> などは使わないので、どのサーバーでも動きます。</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.claude/sshfiler-status.sh</span>
+    <button class="code-btn code-copy" type="button" data-done="コピーしました">コピー</button>
+    <a class="code-btn" href="assets/downloads/ja/sshfiler-status.sh" download="sshfiler-status.sh">ダウンロード</a>
+  </div>
 <pre><code>#!/bin/sh
 # SSHFilerのタブに出す状態を書き出す。使い方: sshfiler-status.sh 文字 [色]
 # 文字を省くと、状態を消す。Codexでは SSHFILER_AGENT=codex を付けて動かす。
@@ -194,9 +200,16 @@ else
     "$cwd" "$1" "${2:-gray}" "$agent" &gt; "$dir/$name.json" 2&gt;/dev/null
 fi
 exit 0</code></pre>
+</div>
 
         <h5>2. hooksの設定</h5>
         <p><code>~/.claude/settings.json</code> に <code>hooks</code> を加えます（すでに <code>hooks</code> があるときは、中身を足してください）。</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.claude/settings.json に加える内容</span>
+    <button class="code-btn code-copy" type="button" data-done="コピーしました">コピー</button>
+    <a class="code-btn" href="assets/downloads/ja/claude-hooks.json" download="claude-hooks.json">ダウンロード</a>
+  </div>
 <pre><code>{
   "hooks": {
     "UserPromptSubmit": [
@@ -216,10 +229,17 @@ exit 0</code></pre>
     ]
   }
 }</code></pre>
+</div>
         <p>文字と色は自由に変えられます。出力を <code>/dev/null</code> に捨てているのは、hooksの出力がClaude Codeに渡らないようにするためです。</p>
 
         <h5>3. Codexのhooks</h5>
         <p>Codexにも<a href="https://developers.openai.com/codex/hooks">hooks</a>があり、同じスクリプトで状態を出せます。上のスクリプトを <code>~/.codex/sshfiler-status.sh</code> にも保存し、<code>~/.codex/hooks.json</code> に次のように書きます（すでにあるときは、中身を足してください）。</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.codex/hooks.json</span>
+    <button class="code-btn code-copy" type="button" data-done="コピーしました">コピー</button>
+    <a class="code-btn" href="assets/downloads/ja/codex-hooks.json" download="hooks.json">ダウンロード</a>
+  </div>
 <pre><code>{
   "hooks": {
     "UserPromptSubmit": [
@@ -242,6 +262,7 @@ exit 0</code></pre>
     ]
   }
 }</code></pre>
+</div>
         <ul>
           <li>Codexのhooksは、確認して信頼するまで動きません。書いたあと、Codexで <code>/hooks</code> を開いて信頼してください（デスクトップアプリでは「設定」の「Hooks」）。</li>
           <li><code>PermissionRequest</code> で「許可待ち」にし、許可したあとツールが動き終わった時点（<code>PostToolUse</code>）で「作業中」に戻します。Escで止めたときは <code>Interrupt</code> で「中断」になります。</li>
@@ -418,5 +439,6 @@ exit 0</code></pre>
         <span class="copy">© 2026 maskedeng</span>
       </div>
     </footer>
+    <script src="assets/copy.js" defer></script>
   </body>
 </html>
