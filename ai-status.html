@@ -27,24 +27,33 @@
     <main class="page">
       <div class="wrap narrow">
         <h1>タブにAIの状態を出す</h1>
-        <p class="updated">いくつものサーバーでClaude Codeに作業を任せていても、どれが作業中で、どれが返事を待っているかがタブで分かります。</p>
+        <p class="updated">いくつものサーバーでClaude CodeやCodexに作業を任せていても、どれが作業中で、どれが返事を待っているかがタブで分かります。</p>
 
         <h2>使い方</h2>
         <ol>
           <li>アプリの「設定」で「AIの状態をタブに表示」をオンにします。</li>
-          <li>タブが2行になり、2行目に、そのタブで見ているフォルダで動いているClaude Codeの状態が出ます。Claude Codeが動いていないタブは、名前だけが出ます。</li>
+          <li>タブが2行になり、2行目に、そのタブで見ているフォルダで動いているClaude Codeの状態が、<code>claude - busy</code> のように出ます。Claude Codeが動いていないタブは、名前だけが出ます。</li>
         </ol>
         <p>タブのフォルダと同じフォルダ、その中のフォルダ、またはタブのフォルダを含むフォルダで動いているものが対象です。いくつもあるときは、タブのフォルダに一番近いものを出します。</p>
         <p class="callout">ローカルフォルダのタブでは、このMacの <code>~/.claude</code> フォルダを読むために一度だけ許可が必要です。表示されたパネルで <code>.claude</code> フォルダを選んでください。あとから許可するときは「設定」の「~/.claude へのアクセスを許可…」を押します。</p>
 
         <h2>設定なしで出るもの</h2>
-        <p>Claude Codeが記録している状態を、そのまま出します。</p>
+        <p>Claude Codeが記録している状態を、<code>claude - busy</code> のように、AIの名前に続けてそのまま出します。</p>
         <ul>
           <li><code>busy</code>：返答中。青から紫へ流れる色で表示します。</li>
           <li><code>idle</code>：入力を待っています。</li>
           <li>そのほか（<code>shell</code> など）：Claude Codeの記録のとおりに出します。</li>
         </ul>
         <p>この記録はClaude Codeの内部のもので、バージョンによって変わることがあります。</p>
+
+        <h2>Codex</h2>
+        <p>Codexも、設定なしで <code>codex - busy</code>（返答中）や <code>codex - idle</code>（入力待ち）のように出ます。Codexが残している会話の記録（<code>~/.codex/sessions</code>）から、そのフォルダの一番新しい会話の状態を読みます。</p>
+        <ul>
+          <li>Codexが動いていないとき（<code>codex</code> のプロセスがないとき）は出ません。</li>
+          <li>24時間以上更新されていない会話は対象にしません。</li>
+          <li>ローカルフォルダのタブでは、<code>~/.codex</code> フォルダを読むために一度だけ許可が必要です。</li>
+          <li>同じフォルダでClaude CodeとCodexの両方が動いているときは、タブのフォルダに近い方、同じなら状態が新しく変わった方を出します。</li>
+        </ul>
 
         <h2>hooksで、好きな文字と色を出す</h2>
         <p>Claude Codeの<a href="https://code.claude.com/docs/en/hooks">hooks</a>を使うと、「許可待ち」「完了」のように、出す文字と色を自分で決められます。hooksの状態は、設定なしの状態より優先して表示されます。サーバーで次の2つを用意します。</p>
@@ -98,7 +107,7 @@ exit 0</code></pre>
 
         <h2>しくみと注意</h2>
         <ul>
-          <li>状態は <code>~/.claude/sshfiler-status/</code> の下に、プロジェクトごとに1つのJSONファイルとして置かれます。中身は <code>{"cwd": "フォルダ", "text": "文字", "color": "色"}</code> です。自分のスクリプトから同じ形で書いても表示されます。</li>
+          <li>状態は <code>~/.claude/sshfiler-status/</code> の下に、プロジェクトごとに1つのJSONファイルとして置かれます。中身は <code>{"cwd": "フォルダ", "text": "文字", "color": "色"}</code> です。自分のスクリプトから同じ形で書いても表示されます。<code>"agent"</code> を足すと、先頭の名前を変えられます（省略すると <code>claude</code>）。</li>
           <li>Claude Codeが終了したあとにファイルが残っていても、そのフォルダでClaude Codeが動いていなければ表示しません。</li>
           <li>Escで返答を止めたときは、Stopのhooksが動かないので、「作業中」のまま残ることがあります。次の入力か、しばらく待って出る「入力待ち」で更新されます。</li>
           <li>SSHFilerは状態を5秒おきに読みます。表示が変わるまで少し遅れることがあります。</li>
