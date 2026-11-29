@@ -85,8 +85,8 @@
                 <p style="margin-top:16px">コピーするパスの種類とファイル名の形式は「設定」で変えられます。</p>
               </div>
               <figure>
-                <img class="shot narrow-shot" src="assets/shots/ja-settings.png" width="460" height="718" loading="lazy"
-                  alt="設定画面。ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
+                <img class="shot narrow-shot" src="assets/shots/ja-settings.png" width="460" height="801" loading="lazy"
+                  alt="設定画面。AIの状態をタブに表示、ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
               </figure>
             </li>
             <li>
@@ -213,6 +213,7 @@
                 <li>ブランチ、コミット、ステージ済み・変更・未追跡の数、先行・遅れのコミット数</li>
                 <li>CPU、GPU、メモリ、ストレージ、ロードアベレージを数秒ごとに（macOSとLinuxのサーバー、このMac）</li>
                 <li>どこにつながっているか（ユーザー@ホスト、フォルダ）をいつも表示</li>
+                <li>タブに、Claude CodeやCodexの状態（作業中、許可待ちなど）を表示（<a href="ai-status.html">設定のしかた</a>）</li>
               </ul>
             </div>
             <div class="feature">
@@ -255,7 +256,7 @@
             <dt>サーバーに何かインストールする必要はありますか？</dt>
             <dd>ありません。SSHでログインできれば使えます。サーバーの状態の表示も、OSに最初から入っているコマンドだけで読み取ります。</dd>
             <dt>Claude Code や Codex と連携する設定は必要ですか？</dt>
-            <dd>いりません。SSHFilerはファイルを置いてパスをコピーするところまでを受け持ち、エージェントにはいつもどおり貼り付けるだけです。どのエージェントやエディタとも組み合わせられます。</dd>
+            <dd>いりません。SSHFilerはファイルを置いてパスをコピーするところまでを受け持ち、エージェントにはいつもどおり貼り付けるだけです。どのエージェントやエディタとも組み合わせられます。タブにAIの状態を出す機能も、設定でオンにするだけで使えます。</dd>
             <dt>対応しているサーバーは？</dt>
             <dd>SFTPが使えるSSHサーバーなら、ファイル操作とポート転送が使えます。CPUやメモリなどの状態の表示は、macOSとLinuxのサーバーに対応しています。</dd>
             <dt>パスワードはどこに保存されますか？</dt>

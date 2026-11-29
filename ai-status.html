@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>タブにAIの状態を出す — SSHFiler</title>
-    <meta name="description" content="SSHFilerのタブに、サーバーで動いているClaude Codeの状態を出す方法。hooksを使って「許可待ち」「完了」などを好きな文字と色で表示できます。" />
+    <meta name="description" content="SSHFilerのタブに、Claude CodeやCodexの状態を出す方法。hooksを使って「許可待ち」「完了」などを好きな文字と色で表示できます。" />
     <link rel="icon" href="assets/favicon.png" />
     <link rel="alternate" hreflang="en" href="en/ai-status.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,14 +28,23 @@
       <div class="wrap narrow">
         <h1>タブにAIの状態を出す</h1>
         <p class="updated">いくつものサーバーでClaude CodeやCodexに作業を任せていても、どれが作業中で、どれが返事を待っているかがタブで分かります。</p>
+        <figure>
+          <img class="shot" src="assets/shots/ja-ai-status.jpg" width="1280" height="800"
+            alt="SSHFilerのウインドウ。タブの2行目に、dev-boxは claude - busy、gpu-01は codex - 許可待ち（赤）、stagingは claude - 完了（緑）、nasは名前だけ" />
+        </figure>
 
         <h2>使い方</h2>
         <ol>
           <li>アプリの「設定」で「AIの状態をタブに表示」をオンにします。</li>
-          <li>タブが2行になり、2行目に、そのタブで見ているフォルダで動いているClaude Codeの状態が、<code>claude - busy</code> のように出ます。Claude Codeが動いていないタブは、名前だけが出ます。</li>
+          <li>タブが2行になり、2行目に、そのタブで見ているフォルダで動いているClaude CodeやCodexの状態が、<code>claude - busy</code> のように出ます。どちらも動いていないタブは、名前だけが出ます。</li>
         </ol>
+        <figure>
+          <img class="shot natural" src="assets/shots/ja-ai-tabs.png" width="500" height="52"
+            alt="4つのタブ。claude - busy、codex - 許可待ち、claude - 完了、そしてAIが動いていないnas" />
+          <figcaption><code>busy</code> は青から紫へ流れる色。「許可待ち」と「完了」はhooksで出した文字と色です。AIが動いていないタブ（nas）は名前だけが出ます。</figcaption>
+        </figure>
         <p>タブのフォルダと同じフォルダ、その中のフォルダ、またはタブのフォルダを含むフォルダで動いているものが対象です。いくつもあるときは、タブのフォルダに一番近いものを出します。</p>
-        <p class="callout">ローカルフォルダのタブでは、このMacの <code>~/.claude</code> フォルダを読むために一度だけ許可が必要です。表示されたパネルで <code>.claude</code> フォルダを選んでください。あとから許可するときは「設定」の「~/.claude へのアクセスを許可…」を押します。</p>
+        <p class="callout">ローカルフォルダのタブでは、このMacの <code>~/.claude</code> と <code>~/.codex</code> フォルダを読むために、それぞれ一度だけ許可が必要です。表示されたパネルで、そのフォルダを選んでください。あとから許可するときは「設定」の「~/.claude へのアクセスを許可…」「~/.codex へのアクセスを許可…」を押します。</p>
 
         <h2>設定なしで出るもの</h2>
         <p>Claude Codeが記録している状態を、<code>claude - busy</code> のように、AIの名前に続けてそのまま出します。</p>
@@ -148,9 +157,9 @@ exit 0</code></pre>
 
         <h2>しくみと注意</h2>
         <ul>
-          <li>状態は <code>~/.claude/sshfiler-status/</code> の下に、プロジェクトごとに1つのJSONファイルとして置かれます。中身は <code>{"cwd": "フォルダ", "text": "文字", "color": "色"}</code> です。自分のスクリプトから同じ形で書いても表示されます。<code>"agent"</code> を足すと、先頭の名前を変えられます（省略すると <code>claude</code>）。</li>
+          <li>状態は <code>~/.claude/sshfiler-status/</code>（Codexは <code>~/.codex/sshfiler-status/</code>）の下に、フォルダごとに1つのJSONファイルとして置かれます。中身は <code>{"cwd": "フォルダ", "text": "文字", "color": "色"}</code> です。自分のスクリプトから同じ形で書いても表示されます。<code>"agent"</code> を足すと、先頭の名前を変えられます（省略すると、置いた場所に合わせて <code>claude</code> か <code>codex</code>）。</li>
           <li>Claude Codeが終了したあとにファイルが残っていても、そのフォルダでClaude Codeが動いていなければ表示しません。</li>
-          <li>Escで返答を止めたときは、Stopのhooksが動かないので、「作業中」のまま残ることがあります。次の入力か、しばらく待って出る「入力待ち」で更新されます。</li>
+          <li>Claude Codeでは、Escで返答を止めたときにStopのhooksが動かないので、「作業中」のまま残ることがあります。次の入力か、しばらく待って出る「入力待ち」で更新されます。</li>
           <li>SSHFilerは状態を5秒おきに読みます。表示が変わるまで少し遅れることがあります。</li>
           <li>SSHFilerは状態ファイルを読むだけで、サーバーに何かを書くことはありません。</li>
         </ul>
