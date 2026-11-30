@@ -44,6 +44,15 @@
         <h2>If ~/.ssh can't be read</h2>
         <p>SSHFiler runs in the App Sandbox, so it needs your permission once to read <code>~/.ssh</code>. In the Add Connection sheet, click Allow Access to ~/.ssh… and choose the <code>.ssh</code> folder.</p>
 
+        <h2>“No route to host”</h2>
+        <p>If SSHFiler can't connect to a server on your home or office network (such as <code>192.168.…</code> or <code>….local</code>) and says “No route to host”, macOS is blocking SSHFiler from the local network. Each app needs its own permission, so <code>ssh</code> in Terminal may still connect.</p>
+        <ol>
+          <li>Open System Settings › Privacy &amp; Security › Local Network.</li>
+          <li>Turn on SSHFiler. If it isn't listed, restart SSHFiler and connect again; when macOS asks, choose Allow.</li>
+          <li>Restart SSHFiler.</li>
+        </ol>
+        <p>The permission is per Mac: allow it again on each Mac you install SSHFiler on.</p>
+
         <h2>Working with AI agents</h2>
         <ul>
           <li>In the app's Settings, set “After pasting, copy” to Full Path or Relative Path. Files you paste with <kbd>⇧⌘V</kbd> then leave their path on the clipboard. The pasted file name pattern (it can include <code>{date}</code>) is in Settings too.</li>
