@@ -127,6 +127,7 @@
               <div class="text">
                 <h3>See which agent is waiting for you</h3>
                 <p>Turn on “Show AI status in tabs” in Settings, and each tab gets a second line with what Claude Code or Codex is doing in its folder. Busy agents are shown in a colour that flows from blue to purple, so with work running on several servers, you can go to whichever one is free next.</p>
+                <p>With the main window closed, a small AI Status window, notifications, a Dock badge and a dot on the menu bar icon still tell you. The AI Status window also shows each conversation's last exchange.</p>
                 <p>With hooks, you choose the words and colours too, such as “Needs approval” or “Done”. See <a href="#ai-status">AI status in tabs</a>.</p>
               </div>
               <figure>
@@ -175,6 +176,35 @@
           <li>Hover over the second line to see every agent's status and folder, one per line.</li>
           <li>Only the agents closest to the tab's folder count. When one works in the tab's folder itself, those in folders inside it are left out.</li>
           <li>With hooks, use the script below. It writes one file per conversation, so statuses in the same folder do not mix.</li>
+        </ul>
+
+        <h4>Outside the tabs</h4>
+        <p>The status of the agents in your open tabs is shown even with the main window closed. All of this works only while “Show AI status in tabs” is on.</p>
+
+        <h5>The AI Status window</h5>
+        <p>A small window with just the agents' status. While you are not working with files, it is all you need to watch.</p>
+        <ul>
+          <li>Open or close it with “AI Status Window” in the Window menu (<kbd>⌥⌘A</kbd>) or in the menu bar menu. It is checked while the window is open.</li>
+          <li>Each tab lists its conversations, with their status and how long ago it changed, the conversation's title, your last message (<code>&gt;</code>) and the agent's last reply (<code>&lt;</code>).</li>
+          <li>Click a row to open that tab in the main window.</li>
+          <li>Turn on “Hide conversations” to show only the statuses, for example while sharing your screen.</li>
+          <li>At first it stays above other apps' windows. Turn off “Always on top” (also in Settings) to make it an ordinary window.</li>
+          <li>If it is open when you quit, it opens again in the same place next time.</li>
+        </ul>
+
+        <h5>Notifications</h5>
+        <ul>
+          <li>SSHFiler posts a macOS notification when a conversation starts waiting for you (red or orange, such as “Needs approval” or “Waiting for input”) and when it finishes. Without hooks, going from <code>busy</code> to <code>idle</code> counts as finishing.</li>
+          <li>The notification names the tab and folder, with the agent's last reply (left out while “Hide conversations” is on). Click it to open that tab.</li>
+          <li>Nothing is posted while SSHFiler is in front showing that conversation's tab, or for a conversation that was already in that state when SSHFiler started.</li>
+          <li>Whether and how notifications appear is up to you, in System Settings › Notifications › SSHFiler.</li>
+        </ul>
+
+        <h5>The Dock badge and the menu bar</h5>
+        <ul>
+          <li>The Dock icon shows how many conversations are not idle or done (grey or green). macOS shows the badge only when “Badges” is on for SSHFiler in System Settings › Notifications.</li>
+          <li>The menu bar icon gets a small dot while something is going on, in the colour of the one that needs you most (blue while working).</li>
+          <li>The menu bar menu lists the agents; choose one to open its tab.</li>
         </ul>
 
         <h4>Your own words and colours, with hooks</h4>
@@ -303,7 +333,8 @@ exit 0</code></pre>
           <li>A file left behind after Claude Code exits is not shown unless that conversation is still running. The script removes files not updated for 7 days the next time it runs.</li>
           <li>When you replace the earlier script (one file per folder), its file is removed the next time the new one runs.</li>
           <li>In Claude Code, when you stop a reply with Esc, the Stop hook does not run, so the tab may keep saying “Working” until your next prompt or the “Waiting for input” notification.</li>
-          <li>SSHFiler reads the status every 5 seconds, so a change can take a moment to appear.</li>
+          <li>SSHFiler reads the status every 5 seconds (also with the main window closed), so a change can take a moment to appear.</li>
+          <li>A conversation's last exchange is read only while the AI Status window is open and when a notification is posted, and only from the end of its record (<code>~/.claude/projects/</code> for Claude Code, <code>~/.codex/sessions/</code> for Codex).</li>
           <li>SSHFiler only reads these files. It never writes anything on the server.</li>
         </ul>
           </div>
@@ -364,7 +395,7 @@ exit 0</code></pre>
               <img class="shot natural" src="../assets/shots/en-menubar.png" width="250" height="210" loading="lazy"
                 alt="The menu bar menu: dev-box Connected, the 5173 forward, and the local folder" />
               <h3>Menu bar</h3>
-              <p>With the window closed, the menu bar still shows your connections and forwards. Choose a connection to bring its tab to the front. It can start at login.</p>
+              <p>With the window closed, the menu bar still shows your connections and forwards. Choose a connection to bring its tab to the front. While AI status is on, it lists the agents too. It can start at login.</p>
             </figure>
           </div>
 
