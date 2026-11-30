@@ -115,7 +115,7 @@
               <div class="text">
                 <h3>そのフォルダから、ターミナルへ</h3>
                 <p><kbd>⇧⌘T</kbd> で、その接続先にターミナルでログインします。見ていたフォルダへ移動するコマンドがコピーされているので、ログイン後に <kbd>⌘V</kbd> と Return を押せば、そこでエージェントを起動できます。</p>
-                <p>保存したパスワードをターミナルに渡すことはありません。</p>
+                <p>保存したパスワードをターミナルに渡すことはありません。iTerm2を使うなら、スクリプトを入れておくと、「AIの状況」から会話を選んだときにこのタブを前に出せます（「<a href="#ai-status">タブにAIの状態を出す</a>」）。</p>
               </div>
               <figure>
                 <img class="shot" src="assets/shots/ja-terminal-hint.jpg" width="1280" height="800" loading="lazy"
@@ -191,7 +191,7 @@
         <ul>
           <li>「ウインドウ」メニューの「AIの状況ウインドウ」（<kbd>⌥⌘A</kbd>）か、メニューバーのメニューの「AIの状況ウインドウ」で、開く・閉じるを切り替えます。開いているあいだはチェックが付きます。</li>
           <li>タブごとに、会話の状態と、状態が変わってからの時間が並びます。会話の題名、最後のあなたの発言（<code>&gt;</code>）、最後のAIの返答（<code>&lt;</code>）も出ます。</li>
-          <li>行をクリックすると、メインのウインドウでそのタブを開きます。</li>
+          <li>行をクリックすると、その会話のターミナルを前に出します（「会話から、ターミナルへ」）。前に出せないときは、メインのウインドウでそのタブを開きます。</li>
           <li>「会話を隠す」をオンにすると、状態だけになります。画面を共有するときに使ってください。</li>
           <li>最初は、ほかのアプリより常に手前に出ます。「常に手前に表示」（「設定」にもあります）をオフにすると、普通のウインドウになります。</li>
           <li>開いたままアプリを終了すると、次に起動したときも同じ場所に開きます。</li>
@@ -201,7 +201,7 @@
         <ul>
           <li>会話が、許可や質問への回答など、あなたの操作を待つ状態になったときと、返答が終わったときに、macOSの通知を出します。</li>
           <li>Claude Codeでは、待っているか・終わったかを、Claude Code自身の状態（<code>waiting</code>、<code>busy</code> から <code>idle</code>）で決めます。hooksの文字と色は表示に使われるだけなので、たとえば <code>idle</code> のときにhooksで「入力待ち」と出していても、通知はされません。Codexでは、hooksの色（赤かオレンジで待ち、緑で完了）で決めます。</li>
-          <li>通知には、タブの名前とフォルダ、AIの最後の返答（「会話を隠す」がオンなら出しません）が入ります。クリックすると、そのタブを開きます。</li>
+          <li>通知には、タブの名前とフォルダ、AIの最後の返答（「会話を隠す」がオンなら出しません）が入ります。クリックすると、その会話のターミナルかタブを前に出します。</li>
           <li>SSHFilerが前面にあって、その会話のタブを見ているときは出しません。起動した直後にすでにその状態だった会話でも出しません。</li>
           <li>通知を出すかどうかや出し方は、macOSの「システム設定」の「通知」で、SSHFilerごとに決められます。</li>
         </ul>
@@ -210,7 +210,102 @@
         <ul>
           <li>Dockのアイコンに、動いている会話（作業中か、あなたの操作を待っているもの）の数を出します。Claude Codeでは、Claude Code自身の状態で数えるので、hooksで何と出していても、<code>idle</code> の会話は数えません。バッジは、macOSの「システム設定」の「通知」で、SSHFilerの「バッジ」がオンのときだけ出ます。</li>
           <li>メニューバーのアイコンには、何か動いているあいだだけ小さな丸が付きます。色は、一番手を貸してほしいものの色です（作業中は青）。</li>
-          <li>メニューバーのメニューには、AIの状況の一覧が出ます。選ぶと、そのタブを開きます。</li>
+          <li>メニューバーのメニューには、AIの状況の一覧が出ます。選ぶと、その会話のターミナルかタブを前に出します。</li>
+        </ul>
+
+        <h5>会話から、ターミナルへ</h5>
+        <p>「AIの状況」ウインドウやメニューバーのメニューで会話を選ぶか、通知をクリックすると、その会話に答えるターミナルを前に出します。</p>
+        <ul>
+          <li><strong>iTerm2（下のスクリプトを入れたとき）</strong>：SSHFilerの「ターミナルで開く」（<kbd>⇧⌘T</kbd>）で開いたiTerm2のタブそのものを前に出します。サーバーでもローカルフォルダでも同じです。</li>
+          <li><strong>ターミナルや、そのほかのアプリ</strong>：そのアプリが動いていれば、アプリを前に出します。どのタブかまでは選べないので、SSHFilerのタブも開きます。</li>
+          <li>SSHFilerを起動し直す前に開いたタブや、自分で開いたタブは分からないので、アプリを前に出すだけになります。1つのタブから2つ以上開いたときは、最後に開いたものを前に出します。</li>
+        </ul>
+        <p>iTerm2のタブを前に出すには、SSHFiler用のスクリプトを入れます。App Storeのアプリは、ほかのアプリを直接操作できません。あなたが置いたスクリプトだけが、iTerm2を操作できます。</p>
+        <ol>
+          <li>「設定」の「ターミナルで開く」で、ターミナルのアプリをiTerm2にします。</li>
+          <li>同じ欄の「スクリプトを入れる…」を押し、表示されたフォルダのまま「入れる」を押します。手で入れるときは、下のスクリプトを <code>~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</code> として保存します（Finderで <kbd>⇧⌘G</kbd> を押し、このフォルダを開きます）。</li>
+          <li>サーバーのタブで <kbd>⇧⌘T</kbd> を押します。初めてのときは「“SSHFiler”から“iTerm”を制御しようとしています」と表示されるので、「OK」を押します。</li>
+        </ol>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</span>
+    <button class="code-btn code-copy" type="button" data-done="コピーしました">コピー</button>
+    <a class="code-btn" href="assets/downloads/ja/iTerm2.applescript" download="iTerm2.applescript">ダウンロード</a>
+  </div>
+<pre><code>-- SSHFiler: opens iTerm2 tabs and brings them back to the front.
+-- Put this file in ~/Library/Application Scripts/com.sshfiler.app/
+
+-- Opens a tab (a window when there is none), types commandText, and returns "&lt;window id&gt;/&lt;session id&gt;".
+on openTerminal(commandText)
+	set wasRunning to application id "com.googlecode.iterm2" is running
+	tell application id "com.googlecode.iterm2"
+		activate
+		if not wasRunning then
+			-- iTerm2 opens its first window as it starts: wait for it, and use it.
+			repeat 50 times
+				if (count of windows) &gt; 0 then exit repeat
+				delay 0.1
+			end repeat
+		end if
+		-- No window counts as current when, say, none has been in front yet: use the first one.
+		set w to current window
+		if w is missing value and (count of windows) &gt; 0 then set w to first window
+		if w is missing value then
+			set w to (create window with default profile)
+		else if wasRunning then
+			tell w to create tab with default profile
+		end if
+		set windowID to id of w
+		tell current session of w
+			write text commandText
+			return (windowID as text) &amp; "/" &amp; id
+		end tell
+	end tell
+end openTerminal
+
+-- Brings the session to the front, given "&lt;window id&gt;/&lt;session id&gt;" (or just the session id); false
+-- when it is gone. Its own window is looked at first, the others only when it moved.
+on showTerminal(terminalRef)
+	if not (application id "com.googlecode.iterm2" is running) then return false
+	set AppleScript's text item delimiters to "/"
+	set parts to text items of terminalRef
+	set AppleScript's text item delimiters to ""
+	set sessionID to last item of parts
+	tell application id "com.googlecode.iterm2"
+		if (count of parts) &gt; 1 then
+			try
+				set windowID to (first item of parts) as integer
+				set ownWindow to window id windowID
+				if my findIn(ownWindow, sessionID) then return true
+			end try
+		end if
+		repeat with w in windows
+			if my findIn(w, sessionID) then return true
+		end repeat
+	end tell
+	return false
+end showTerminal
+
+on findIn(w, sessionID)
+	tell application id "com.googlecode.iterm2"
+		repeat with t in tabs of w
+			repeat with s in sessions of t
+				if id of s is sessionID then
+					select w
+					tell t to select
+					tell s to select
+					activate
+					return true
+				end if
+			end repeat
+		end repeat
+	end tell
+	return false
+end findIn</code></pre>
+</div>
+        <ul>
+          <li>あとから許可するときや、許可を取り消すときは、「システム設定」→「プライバシーとセキュリティ」→「オートメーション」のSSHFilerで、iTermを切り替えます。</li>
+          <li>スクリプトがするのは、iTerm2にタブを開いて <code>ssh …</code>（ローカルフォルダでは <code>cd …</code>）を入力することと、そのタブを前に出すことだけです。パスワードは渡しません。</li>
         </ul>
 
         <h4>hooksで、好きな文字と色を出す</h4>

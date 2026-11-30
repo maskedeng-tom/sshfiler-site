@@ -115,7 +115,7 @@
               <div class="text">
                 <h3>From this folder to Terminal</h3>
                 <p><kbd>⇧⌘T</kbd> logs in to the server in Terminal. The command to go to the folder you were looking at is on the clipboard: after logging in, <kbd>⌘V</kbd> and Return, and start your agent there.</p>
-                <p>Saved passwords are never handed to Terminal.</p>
+                <p>Saved passwords are never handed to Terminal. With iTerm2 and its script, choosing a conversation in AI Status brings this tab back to the front (see <a href="#ai-status">AI status in tabs</a>).</p>
               </div>
               <figure>
                 <img class="shot" src="../assets/shots/en-terminal-hint.jpg" width="1280" height="800" loading="lazy"
@@ -191,7 +191,7 @@
         <ul>
           <li>Open or close it with “AI Status Window” in the Window menu (<kbd>⌥⌘A</kbd>) or in the menu bar menu. It is checked while the window is open.</li>
           <li>Each tab lists its conversations, with their status and how long ago it changed, the conversation's title, your last message (<code>&gt;</code>) and the agent's last reply (<code>&lt;</code>).</li>
-          <li>Click a row to open that tab in the main window.</li>
+          <li>Click a row to bring that conversation's terminal to the front (see “From a conversation to its terminal”), or else to open its tab in the main window.</li>
           <li>Turn on “Hide conversations” to show only the statuses, for example while sharing your screen.</li>
           <li>At first it stays above other apps' windows. Turn off “Always on top” (also in Settings) to make it an ordinary window.</li>
           <li>If it is open when you quit, it opens again in the same place next time.</li>
@@ -201,7 +201,7 @@
         <ul>
           <li>SSHFiler posts a macOS notification when a conversation starts waiting for you, such as for an approval or an answer, and when a reply finishes.</li>
           <li>For Claude Code, this goes by Claude Code's own status (<code>waiting</code>, and <code>busy</code> turning <code>idle</code>). Hook words and colours are only what is shown: an <code>idle</code> session whose hook says “Waiting for input” is not notified. For Codex, it goes by the hook's colour (red or orange for waiting, green for done).</li>
-          <li>The notification names the tab and folder, with the agent's last reply (left out while “Hide conversations” is on). Click it to open that tab.</li>
+          <li>The notification names the tab and folder, with the agent's last reply (left out while “Hide conversations” is on). Click it to bring that conversation's terminal or tab to the front.</li>
           <li>Nothing is posted while SSHFiler is in front showing that conversation's tab, or for a conversation that was already in that state when SSHFiler started.</li>
           <li>Whether and how notifications appear is up to you, in System Settings › Notifications › SSHFiler.</li>
         </ul>
@@ -210,7 +210,102 @@
         <ul>
           <li>The Dock icon shows how many conversations are going on (working, or waiting for you). For Claude Code this goes by its own status, so an <code>idle</code> session is not counted whatever its hook shows. macOS shows the badge only when “Badges” is on for SSHFiler in System Settings › Notifications.</li>
           <li>The menu bar icon gets a small dot while something is going on, in the colour of the one that needs you most (blue while working).</li>
-          <li>The menu bar menu lists the agents; choose one to open its tab.</li>
+          <li>The menu bar menu lists the agents; choose one to bring its terminal or tab to the front.</li>
+        </ul>
+
+        <h5>From a conversation to its terminal</h5>
+        <p>Choose a conversation in the AI Status window or the menu bar menu, or click a notification, and the terminal where you answer it comes to the front.</p>
+        <ul>
+          <li><strong>iTerm2, with the script below</strong>: the very iTerm2 tab you opened with Open in Terminal (<kbd>⇧⌘T</kbd>) comes to the front, for servers and local folders alike.</li>
+          <li><strong>Terminal and other apps</strong>: the app comes to the front if it is running. It can't pick the tab, so SSHFiler shows its own tab too.</li>
+          <li>Tabs opened before SSHFiler last started, or opened by yourself, are not known, so only the app comes to the front. When you opened several from one tab, the latest one does.</li>
+        </ul>
+        <p>To bring iTerm2 tabs to the front, install SSHFiler's script. An App Store app can't control other apps itself; only a script you put in place can control iTerm2.</p>
+        <ol>
+          <li>In Settings › Open in Terminal, choose iTerm2 as the terminal app.</li>
+          <li>Click Install Script… there, and click Install in the folder it shows. To install it by hand, save the script below as <code>~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</code> (in Finder, press <kbd>⇧⌘G</kbd> to open that folder).</li>
+          <li>Press <kbd>⇧⌘T</kbd> in a server's tab. The first time, macOS asks whether “SSHFiler” may control “iTerm”: click OK.</li>
+        </ol>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</span>
+    <button class="code-btn code-copy" type="button" data-done="Copied">Copy</button>
+    <a class="code-btn" href="../assets/downloads/en/iTerm2.applescript" download="iTerm2.applescript">Download</a>
+  </div>
+<pre><code>-- SSHFiler: opens iTerm2 tabs and brings them back to the front.
+-- Put this file in ~/Library/Application Scripts/com.sshfiler.app/
+
+-- Opens a tab (a window when there is none), types commandText, and returns "&lt;window id&gt;/&lt;session id&gt;".
+on openTerminal(commandText)
+	set wasRunning to application id "com.googlecode.iterm2" is running
+	tell application id "com.googlecode.iterm2"
+		activate
+		if not wasRunning then
+			-- iTerm2 opens its first window as it starts: wait for it, and use it.
+			repeat 50 times
+				if (count of windows) &gt; 0 then exit repeat
+				delay 0.1
+			end repeat
+		end if
+		-- No window counts as current when, say, none has been in front yet: use the first one.
+		set w to current window
+		if w is missing value and (count of windows) &gt; 0 then set w to first window
+		if w is missing value then
+			set w to (create window with default profile)
+		else if wasRunning then
+			tell w to create tab with default profile
+		end if
+		set windowID to id of w
+		tell current session of w
+			write text commandText
+			return (windowID as text) &amp; "/" &amp; id
+		end tell
+	end tell
+end openTerminal
+
+-- Brings the session to the front, given "&lt;window id&gt;/&lt;session id&gt;" (or just the session id); false
+-- when it is gone. Its own window is looked at first, the others only when it moved.
+on showTerminal(terminalRef)
+	if not (application id "com.googlecode.iterm2" is running) then return false
+	set AppleScript's text item delimiters to "/"
+	set parts to text items of terminalRef
+	set AppleScript's text item delimiters to ""
+	set sessionID to last item of parts
+	tell application id "com.googlecode.iterm2"
+		if (count of parts) &gt; 1 then
+			try
+				set windowID to (first item of parts) as integer
+				set ownWindow to window id windowID
+				if my findIn(ownWindow, sessionID) then return true
+			end try
+		end if
+		repeat with w in windows
+			if my findIn(w, sessionID) then return true
+		end repeat
+	end tell
+	return false
+end showTerminal
+
+on findIn(w, sessionID)
+	tell application id "com.googlecode.iterm2"
+		repeat with t in tabs of w
+			repeat with s in sessions of t
+				if id of s is sessionID then
+					select w
+					tell t to select
+					tell s to select
+					activate
+					return true
+				end if
+			end repeat
+		end repeat
+	end tell
+	return false
+end findIn</code></pre>
+</div>
+        <ul>
+          <li>To allow it later, or to take it back, switch iTerm for SSHFiler in System Settings › Privacy &amp; Security › Automation.</li>
+          <li>All the script does is open an iTerm2 tab, type <code>ssh …</code> (<code>cd …</code> for a local folder) into it, and bring that tab to the front. It never gets your password.</li>
         </ul>
 
         <h4>Your own words and colours, with hooks</h4>
