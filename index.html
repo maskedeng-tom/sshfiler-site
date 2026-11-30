@@ -85,8 +85,8 @@
                 <p style="margin-top:16px">コピーするパスの種類とファイル名の形式は「設定」で変えられます。</p>
               </div>
               <figure>
-                <img class="shot narrow-shot" src="assets/shots/ja-settings.png" width="460" height="801" loading="lazy"
-                  alt="設定画面。AIの状態をタブに表示、ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
+                <img class="shot narrow-shot" src="assets/shots/ja-settings.png" width="460" height="838" loading="lazy"
+                  alt="設定画面。AIの状態をタブに表示、AIの状況ウインドウを常に手前に表示、ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
               </figure>
             </li>
             <li>
@@ -131,8 +131,8 @@
                 <p>hooksを使えば、「許可待ち」「完了」のように、出す文字と色も決められます。くわしくは「<a href="#ai-status">タブにAIの状態を出す</a>」をご覧ください。</p>
               </div>
               <figure>
-                <img class="shot natural" src="assets/shots/ja-ai-tabs.png" width="500" height="52" loading="lazy"
-                  alt="4つのタブ。claude - busy、codex - 許可待ち（赤）、claude - 完了（緑）、そしてAIが動いていないnas" />
+                <img class="shot natural" src="assets/shots/ja-ai-tabs.png" width="520" height="52" loading="lazy"
+                  alt="4つのタブ。claude ×2 - 作業中、codex - 許可待ち（赤）、claude - 完了（緑）、そしてAIが動いていないnas" />
                 <figcaption>サーバーごとのタブに、それぞれのAIの状態が並びます。</figcaption>
               </figure>
             </li>
@@ -183,6 +183,11 @@
 
         <h5>「AIの状況」ウインドウ</h5>
         <p>AIの状態だけを並べる、小さなウインドウです。ファイルを触らないあいだは、これだけ見ていれば足ります。</p>
+        <figure>
+          <img class="shot natural" src="assets/shots/ja-ai-window.png" width="380" height="470" loading="lazy"
+            alt="「AIの状況」ウインドウ。dev-boxにClaude Codeの会話が2つ（作業中とidle）、gpu-01にCodexの許可待ち、stagingにClaude Codeの完了。それぞれ会話の題名、最後の発言と返答、経過時間つき" />
+          <figcaption>タブごとに、会話の状態と最後のやりとりが並びます。</figcaption>
+        </figure>
         <ul>
           <li>「ウインドウ」メニューの「AIの状況ウインドウ」（<kbd>⌥⌘A</kbd>）か、メニューバーのメニューの「AIの状況ウインドウ」で、開く・閉じるを切り替えます。開いているあいだはチェックが付きます。</li>
           <li>タブごとに、会話の状態と、状態が変わってからの時間が並びます。会話の題名、最後のあなたの発言（<code>&gt;</code>）、最後のAIの返答（<code>&lt;</code>）も出ます。</li>
@@ -392,8 +397,8 @@ exit 0</code></pre>
               <p>サーバーのポートを手元の127.0.0.1に転送します。動いている転送は緑の丸で表示。右クリックで、ブラウザで開く・編集・削除ができます。</p>
             </figure>
             <figure>
-              <img class="shot natural" src="assets/shots/ja-menubar.png" width="250" height="174" loading="lazy"
-                alt="メニューバーのメニュー。dev-box 接続中、5173 → localhost:5173 の転送" />
+              <img class="shot natural" src="assets/shots/ja-menubar.png" width="246" height="430" loading="lazy"
+                alt="メニューバーのメニュー。AIの状況の一覧（claude - 作業中 dev-boxなど）と「AIの状況ウインドウ」、その下に接続先と転送" />
               <h3>メニューバー</h3>
               <p>ウインドウを閉じても、メニューバーから接続と転送の状態が分かります。接続先を選ぶと、そのタブを前に出します。AIの状態をタブに出しているときは、AIの状況の一覧も出ます。ログイン時に起動しておくこともできます。</p>
             </figure>
