@@ -165,7 +165,16 @@
           <li>Nothing is shown while Codex is not running (no <code>codex</code> process).</li>
           <li>Conversations not updated for 24 hours are left out.</li>
           <li>Local folder tabs need your permission once to read the <code>~/.codex</code> folder.</li>
-          <li>When both Claude Code and Codex work in the same place, the tab shows the one closer to its folder, or else the one whose status changed last.</li>
+        </ul>
+
+        <h4>Several agents in one folder</h4>
+        <p>When you run two or more Claude Code sessions in one folder, or Claude Code and Codex together, the tab shows the one that needs you most and counts the rest.</p>
+        <ul>
+          <li>For example, <code>claude ×2 - Needs approval</code> means two Claude Code sessions are running and one of them is waiting for your approval. Other agents add <code>+1</code> and so on.</li>
+          <li>The order is: red (asking permission), orange (waiting for input, or <code>waiting</code>), yellow, working (blue to purple), other colours, green (done), grey (<code>idle</code> and the like). Within the same place in the order, the status that changed last comes first.</li>
+          <li>Hover over the second line to see every agent's status and folder, one per line.</li>
+          <li>Only the agents closest to the tab's folder count. When one works in the tab's folder itself, those in folders inside it are left out.</li>
+          <li>With hooks, use the script below. It writes one file per conversation, so statuses in the same folder do not mix.</li>
         </ul>
 
         <h4>Your own words and colours, with hooks</h4>
@@ -183,22 +192,32 @@
 # Writes the status SSHFiler shows in its tab. Usage: sshfiler-status.sh TEXT [COLOR]
 # Without TEXT, removes the status. For Codex, run it with SSHFILER_AGENT=codex.
 agent="${SSHFILER_AGENT:-claude}"
+# The hook passes JSON on stdin: the session's id and, for Codex, its folder.
+input=""
+[ -t 0 ] || input=$(cat)
+field() { printf '%s' "$input" | grep -o "\"$1\" *: *\"[^\"]*\"" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/'; }
+session=$(field session_id)
 if [ "$agent" = claude ]; then
   cwd="${CLAUDE_PROJECT_DIR:-$PWD}"
 else
-  # Codex passes the session's folder as "cwd" in the JSON on stdin.
-  [ -t 0 ] || cwd=$(grep -o '"cwd" *: *"[^"]*"' | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')
+  cwd=$(field cwd)
   cwd="${cwd:-$PWD}"
 fi
 dir="$HOME/.$agent/sshfiler-status"
-name=$(printf '%s' "$cwd" | tr '/' '_')
+# One file per session, so several sessions in one folder do not overwrite each other.
+shared="$dir/$(printf '%s' "$cwd" | tr '/' '_').json"
+file="$shared"
+[ -z "$session" ] || file="$dir/$(printf '%s' "$session" | tr -c 'A-Za-z0-9._-' '_').json"
 mkdir -p "$dir" 2&gt;/dev/null
 if [ -z "$1" ]; then
-  rm -f "$dir/$name.json"
+  rm -f "$file"
 else
-  printf '{"cwd":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
-    "$cwd" "$1" "${2:-gray}" "$agent" &gt; "$dir/$name.json" 2&gt;/dev/null
+  printf '{"cwd":"%s","session":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
+    "$cwd" "$session" "$1" "${2:-gray}" "$agent" &gt; "$file" 2&gt;/dev/null
 fi
+# The per-folder file of the older script, and files of sessions that never ended.
+[ "$file" = "$shared" ] || rm -f "$shared"
+find "$dir" -name '*.json' -mtime +7 -exec rm -f {} + 2&gt;/dev/null
 exit 0</code></pre>
 </div>
 
@@ -280,8 +299,9 @@ exit 0</code></pre>
 
         <h4>How it works</h4>
         <ul>
-          <li>Each folder's status is one JSON file in <code>~/.claude/sshfiler-status/</code> (for Codex, <code>~/.codex/sshfiler-status/</code>): <code>{"cwd": "folder", "text": "words", "color": "colour"}</code>. Files you write yourself in this shape are shown too. Add <code>"agent"</code> to change the name in front (when left out, <code>claude</code> or <code>codex</code>, from where the file is).</li>
-          <li>A file left behind after Claude Code exits is not shown unless Claude Code is running in that folder.</li>
+          <li>Each conversation's status is one JSON file in <code>~/.claude/sshfiler-status/</code> (for Codex, <code>~/.codex/sshfiler-status/</code>): <code>{"cwd": "folder", "session": "conversation id", "text": "words", "color": "colour"}</code>. A file without <code>"session"</code> counts for every conversation in its folder. Files you write yourself in this shape are shown too. Add <code>"agent"</code> to change the name in front (when left out, <code>claude</code> or <code>codex</code>, from where the file is).</li>
+          <li>A file left behind after Claude Code exits is not shown unless that conversation is still running. The script removes files not updated for 7 days the next time it runs.</li>
+          <li>When you replace the earlier script (one file per folder), its file is removed the next time the new one runs.</li>
           <li>In Claude Code, when you stop a reply with Esc, the Stop hook does not run, so the tab may keep saying “Working” until your next prompt or the “Waiting for input” notification.</li>
           <li>SSHFiler reads the status every 5 seconds, so a change can take a moment to appear.</li>
           <li>SSHFiler only reads these files. It never writes anything on the server.</li>

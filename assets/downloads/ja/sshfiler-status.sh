@@ -2,20 +2,30 @@
 # SSHFilerのタブに出す状態を書き出す。使い方: sshfiler-status.sh 文字 [色]
 # 文字を省くと、状態を消す。Codexでは SSHFILER_AGENT=codex を付けて動かす。
 agent="${SSHFILER_AGENT:-claude}"
+# The hook passes JSON on stdin: the session's id and, for Codex, its folder.
+input=""
+[ -t 0 ] || input=$(cat)
+field() { printf '%s' "$input" | grep -o "\"$1\" *: *\"[^\"]*\"" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/'; }
+session=$(field session_id)
 if [ "$agent" = claude ]; then
   cwd="${CLAUDE_PROJECT_DIR:-$PWD}"
 else
-  # Codex passes the session's folder as "cwd" in the JSON on stdin.
-  [ -t 0 ] || cwd=$(grep -o '"cwd" *: *"[^"]*"' | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')
+  cwd=$(field cwd)
   cwd="${cwd:-$PWD}"
 fi
 dir="$HOME/.$agent/sshfiler-status"
-name=$(printf '%s' "$cwd" | tr '/' '_')
+# One file per session, so several sessions in one folder do not overwrite each other.
+shared="$dir/$(printf '%s' "$cwd" | tr '/' '_').json"
+file="$shared"
+[ -z "$session" ] || file="$dir/$(printf '%s' "$session" | tr -c 'A-Za-z0-9._-' '_').json"
 mkdir -p "$dir" 2>/dev/null
 if [ -z "$1" ]; then
-  rm -f "$dir/$name.json"
+  rm -f "$file"
 else
-  printf '{"cwd":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
-    "$cwd" "$1" "${2:-gray}" "$agent" > "$dir/$name.json" 2>/dev/null
+  printf '{"cwd":"%s","session":"%s","text":"%s","color":"%s","agent":"%s"}\n' \
+    "$cwd" "$session" "$1" "${2:-gray}" "$agent" > "$file" 2>/dev/null
 fi
+# The per-folder file of the older script, and files of sessions that never ended.
+[ "$file" = "$shared" ] || rm -f "$shared"
+find "$dir" -name '*.json' -mtime +7 -exec rm -f {} + 2>/dev/null
 exit 0
