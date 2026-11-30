@@ -199,7 +199,8 @@
 
         <h5>Notifications</h5>
         <ul>
-          <li>SSHFiler posts a macOS notification when a conversation starts waiting for you (red or orange, such as “Needs approval” or “Waiting for input”) and when it finishes. Without hooks, going from <code>busy</code> to <code>idle</code> counts as finishing.</li>
+          <li>SSHFiler posts a macOS notification when a conversation starts waiting for you, such as for an approval or an answer, and when a reply finishes.</li>
+          <li>For Claude Code, this goes by Claude Code's own status (<code>waiting</code>, and <code>busy</code> turning <code>idle</code>). Hook words and colours are only what is shown: an <code>idle</code> session whose hook says “Waiting for input” is not notified. For Codex, it goes by the hook's colour (red or orange for waiting, green for done).</li>
           <li>The notification names the tab and folder, with the agent's last reply (left out while “Hide conversations” is on). Click it to open that tab.</li>
           <li>Nothing is posted while SSHFiler is in front showing that conversation's tab, or for a conversation that was already in that state when SSHFiler started.</li>
           <li>Whether and how notifications appear is up to you, in System Settings › Notifications › SSHFiler.</li>
@@ -207,7 +208,7 @@
 
         <h5>The Dock badge and the menu bar</h5>
         <ul>
-          <li>The Dock icon shows how many conversations are not idle or done (grey or green). macOS shows the badge only when “Badges” is on for SSHFiler in System Settings › Notifications.</li>
+          <li>The Dock icon shows how many conversations are going on (working, or waiting for you). For Claude Code this goes by its own status, so an <code>idle</code> session is not counted whatever its hook shows. macOS shows the badge only when “Badges” is on for SSHFiler in System Settings › Notifications.</li>
           <li>The menu bar icon gets a small dot while something is going on, in the colour of the one that needs you most (blue while working).</li>
           <li>The menu bar menu lists the agents; choose one to open its tab.</li>
         </ul>
