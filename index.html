@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SSHFiler — サーバーのAIと一緒に使う、Mac用SSHファイルマネージャ</title>
-    <meta name="description" content="SSHFilerは、SSHでサーバーのファイルを扱うMac用のファイルマネージャです。スクリーンショットを貼るとパスがコピーされ、サーバーで動くClaude CodeやCodexにそのまま渡せます。" />
+    <title>SSHFiler — サーバーのAIと開発する、Mac用のSSHファイルマネージャとターミナル</title>
+    <meta name="description" content="SSHFilerは、SSHの向こうのファイル、tmuxの使える内蔵ターミナル、Claude CodeやCodexの状態を、サーバーごとのタブにまとめるMacアプリです。スクリーンショットを貼ればパスがコピーされ、そのままAIに渡せます。" />
     <link rel="icon" href="assets/favicon.png" />
     <link rel="alternate" hreflang="en" href="en/index.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,8 +17,9 @@
       <div class="wrap">
         <a class="brand" href="index.html"><img src="assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
         <nav>
+          <a href="#workspace">複数のサーバー</a>
+          <a href="#terminal">ターミナルとtmux</a>
           <a href="#ai">AIと使う</a>
-          <a href="#toolbar">ツールバー</a>
           <a href="#features">機能</a>
           <a href="#pricing">無料版とPro</a>
           <a href="support.html">サポート</a>
@@ -31,9 +32,9 @@
       <div class="hero">
         <div class="wrap">
           <div>
-            <h1><span class="ph">サーバーで働くAIに、</span><span class="ph">ファイルを手渡す</span><span class="ph">Macアプリ。</span></h1>
+            <h1><span class="ph">サーバーのAIと</span><span class="ph">開発するための、</span><span class="ph">ひとつの</span><span class="ph">ウインドウ。</span></h1>
             <p class="lead">
-              SSHFilerは、SSHの向こうのファイルを手元のフォルダのように扱えるファイルマネージャです。スクリーンショットを貼れば、サーバーに置かれてパスがクリップボードに。Claude CodeやCodexのプロンプトに、そのまま貼り付けられます。
+              SSHFilerは、SSHの向こうのファイル、ターミナル、AIエージェントを、ひとつのウインドウにまとめるMacアプリです。サーバーごとのタブで、ファイルを見ながらtmuxのターミナルで作業でき、Claude CodeやCodexがいまどうしているかも、ひと目で分かります。
             </p>
             <div class="cta">
               <span class="badge" aria-label="Mac App Storeで近日公開">
@@ -46,59 +47,217 @@
 
           <div class="demo">
             <img class="shot" src="assets/shots/ja-main-image.jpg" width="1280" height="800"
-              alt="SSHFilerの画面。左にサーバーの接続先とGit・サーバーの状態、中央にフォルダツリー、右に貼り付けたスクリーンショットのプレビュー" />
-            <div class="term" role="img" aria-label="ターミナルでClaude Codeに、貼り付けた画像のパスを渡している様子">
-              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dev@dev-box: ~/work/shop-app</span></div>
-<pre aria-hidden="true"><span class="dim">~/work/shop-app $</span> claude
-<span class="acc">&gt;</span> カートの合計の位置がずれてる。直して
-  <span class="typed">tmp/paste-20261128-103112.png</span><span class="cursor"></span>
-<span class="after"><span class="dim">● 画像を読み込みました。src/Cart.tsx を直します…</span></span></pre>
-            </div>
+              alt="SSHFilerの画面。左のサイドバーにターミナルとその中で作業中のClaude Code、中央にフォルダツリー、右にtmuxの内蔵ターミナル。上にtmuxの操作バー" />
           </div>
         </div>
       </div>
+
+      <section id="workspace">
+        <div class="wrap">
+          <h2><span class="ph">いくつものサーバーを、</span><span class="ph">ひとつのウインドウで。</span></h2>
+          <p class="section-lead">
+            開発サーバー、GPUのマシン、ステージング。いくつものサーバーでAIに作業を任せていると、ターミナルのウインドウもSSHのログインも増えていきます。SSHFilerは、それを接続先ごとのタブにまとめます。ファイルを見る、ターミナルで打つ、AIの様子を見る、が同じ場所で済みます。
+          </p>
+          <div class="detail">
+            <div class="wide">
+              <div>
+                <h3>接続先ごとのタブに、ぜんぶ</h3>
+                <p>タブを選ぶと、その接続先のファイル、内蔵ターミナル、tmuxのセッション、動いているAIエージェントが、左のサイドバーに並びます。一度つないだら、パスワードを入れ直したり、<code>ssh</code> を打ち直したりする必要はありません。回線が切れても自動でつなぎ直します。</p>
+              </div>
+              <img class="shot" src="assets/shots/ja-multi.jpg" width="1280" height="800" loading="lazy"
+                alt="gpu-01のタブ。内蔵ターミナルでtmuxのセッションapiが開き、Claude Codeが許可を待っている。サイドバーのターミナルの下に、そのエージェントと最後のやりとり" />
+            </div>
+
+            <figure>
+              <img class="shot natural" src="assets/shots/ja-sidebar-terminals.png" width="240" height="235" loading="lazy"
+                alt="サイドバー。接続先、ターミナル（~/work/shop-app）とその中のclaude - busy、ターミナルを開く…、tmuxセッションのlogs" />
+              <h3>サイドバーから、行きたいところへ</h3>
+              <p>一番上の接続先を押すとファイルに、ターミナルを押すとそのターミナルに切り替わります。ターミナルの下には、その中で動いているAIエージェントと、最後のやりとりが出ます。</p>
+            </figure>
+            <figure>
+              <img class="shot natural" src="assets/shots/ja-ai-tabs.png" width="500" height="48" loading="lazy"
+                alt="4つのタブ。dev-boxはclaude - busy、gpu-01はclaude - 許可待ち（赤）、stagingはclaude - 完了（緑）、nas" />
+              <h3>タブで、AIの手が空いたか分かる</h3>
+              <p>タブの2行目に、そのフォルダで動いているClaude CodeやCodexの状態が出ます。許可待ちは赤、完了は緑。見ていないタブのAIが止まっても、すぐ気づけます（「<a href="#ai-status">タブにAIの状態を出す</a>」）。</p>
+            </figure>
+
+            <div class="wide">
+              <div>
+                <h3>ファイルとターミナルを、並べても、重ねても</h3>
+                <p>ツールバーの右端のボタンで、ターミナルだけを大きく出すか、フォルダツリーの横に並べるかを切り替えます。ファイルを選べばプレビュー、もう一度ターミナルを押せば元の画面。タブごとに、どちらで見ていたかを覚えています。</p>
+                <p>最初にどちらで出すかは、「設定」の「ターミナル」の「ターミナルの表示」で決めます。</p>
+              </div>
+              <img class="shot" src="assets/shots/ja-terminal.jpg" width="1280" height="800" loading="lazy"
+                alt="ターミナルだけを大きく出した画面。tmuxで左右に分かれ、左でClaude Code、右でgit status" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="terminal">
+        <div class="wrap">
+          <h2><span class="ph">内蔵ターミナルと、</span><span class="ph">tmux。</span></h2>
+          <p class="section-lead">
+            サーバーにtmuxが入っていれば、ターミナルをtmuxの中で開けます。アプリを閉じても、Macを閉じても、回線が切れても、作業はサーバーの上で続きます。次に開いたときは、そのまま続きから。何時間もかかる作業をAIエージェントに任せるのに向いています。tmuxのコマンドを覚えていなくても使えるようにしてあります。
+          </p>
+          <ol class="steps">
+            <li>
+              <div class="text">
+                <h3>ターミナルを開く</h3>
+                <p>サイドバーの「ターミナルを開く…」から選びます。</p>
+                <ul>
+                  <li><strong>内蔵ターミナル</strong>（<kbd>⌥⇧⌘T</kbd>）：このタブのフォルダで、ログインしたシェルを開きます。</li>
+                  <li><strong>内蔵ターミナル＋tmux</strong>：サーバーにtmuxが入っているときだけ出ます。「セッション」の名前のtmuxのセッションを作って入ります。同じ名前のセッションがあれば、そこにつなぎます。名前はタブごとに覚えていて、<span aria-label="下向きの矢印">▾</span> からサーバーにあるセッションも選べます。</li>
+                  <li><strong>ターミナル</strong>（<kbd>⇧⌘T</kbd>）：いつものターミナルのアプリでログインします（下の「<a href="#external-terminal">使い慣れたターミナルでも</a>」）。</li>
+                </ul>
+              </div>
+              <figure>
+                <img class="shot natural" src="assets/shots/ja-open-terminal.png" width="500" height="130" loading="lazy"
+                  alt="「ターミナルを開く…」のメニュー。内蔵ターミナル ⌥⇧⌘T、内蔵ターミナル＋tmux とセッション名 main、ターミナル ⇧⌘T" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>tmuxのセッションに戻る</h3>
+                <p>サイドバーの「tmuxセッション」に、このタブのフォルダで動いているtmuxのセッションが並びます。押すと内蔵ターミナルでそのセッションに入ります。<code>tmux attach</code> を打つ必要はありません。</p>
+                <p>AIエージェントが動いているセッションは「エージェント」に、内蔵ターミナルで開いているセッションはそのターミナルの下にまとまります。エージェントを押せば、そのエージェントが動いているセッションに入ります。</p>
+                <p>いらなくなったセッションは、右の <span aria-label="バツ">✕</span> で終わらせます。中で動いているものも一緒に終わるので、確認が出ます。</p>
+              </div>
+              <figure>
+                <img class="shot natural" src="assets/shots/ja-sidebar-agent.png" width="240" height="140" loading="lazy"
+                  alt="サイドバーのターミナルの下に、claude - 許可待ち、題名「クーポンのAPIを追加」、最後の発言と返答" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>画面の分割は、ボタンで</h3>
+                <p>tmuxの中で開いた内蔵ターミナルの上には、tmuxの操作バーが出ます。<kbd>⌃B</kbd> に続けて打つキーと同じ並びで、押すとそのとおりに動きます。</p>
+                <ul class="keys">
+                  <li><kbd>%</kbd> <kbd>"</kbd>：左右に分ける、上下に分ける</li>
+                  <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>：となりのペインへ</li>
+                  <li><kbd>z</kbd>：今のペインを大きくする・戻す</li>
+                  <li><kbd>space</kbd>：ペインの並べ方を切り替える</li>
+                  <li><kbd>c</kbd> <kbd>n</kbd> <kbd>p</kbd>：新しいウインドウ、次のウインドウ、前のウインドウ</li>
+                  <li><kbd>0</kbd>〜<kbd>9</kbd>：その番号のウインドウへ（今あるウインドウの数だけ出ます）</li>
+                </ul>
+                <p style="margin-top:16px">ボタンはサーバーのtmuxに直接指示するので、<kbd>⌃B</kbd> を別のキーに変えていても使えます。</p>
+              </div>
+              <figure>
+                <img class="shot natural" src="assets/shots/ja-tmux-bar.png" width="400" height="30" loading="lazy"
+                  alt="tmuxの操作バー。% &quot; ← → ↑ ↓ z space c n p 0" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>ファイルを、ターミナルで編集</h3>
+                <p>テキストファイルの右クリックメニューの「内蔵ターミナルで編集」で、内蔵ターミナルを開いてエディタでそのファイルを開きます。エディタは「設定」の「ターミナル」の「テキストファイルのエディタ」で選べます（<code>$EDITOR</code>、<code>vim</code>、<code>nano</code> など。なければ <code>vi</code>）。</p>
+                <p>手元のアプリで編集するときは、<kbd>⌘E</kbd>（「編集」）です。保存するとサーバーに書き戻します。</p>
+              </div>
+              <figure>
+                <img class="shot" src="assets/shots/ja-context.jpg" width="1280" height="800" loading="lazy"
+                  alt="Cart.tsxの右クリックメニュー。編集、名前を変更、フルパスをコピー、内蔵ターミナルで編集、ターミナルで編集など" />
+              </figure>
+            </li>
+            <li id="external-terminal">
+              <div class="text">
+                <h3>使い慣れたターミナルでも</h3>
+                <p><kbd>⇧⌘T</kbd> で、ターミナルやiTerm2など、いつものアプリでその接続先にログインします。見ていたフォルダへ移る <code>cd</code> のコマンドがクリップボードに入っているので、ログインしたら <kbd>⌘V</kbd> と Return で、そこから始められます。</p>
+                <p>保存したパスワードをターミナルに渡すことはありません。iTerm2なら、スクリプトを入れておくと、AIの状況から会話を選んだときにそのタブを前に出せます（「<a href="#ai-status">タブにAIの状態を出す</a>」）。</p>
+              </div>
+              <figure>
+                <img class="shot natural narrow-shot" src="assets/shots/ja-settings-terminal.png" width="460" height="876" loading="lazy"
+                  alt="設定の「ターミナル」。ターミナルの表示、テキストファイルのエディタ、フォント、配色、スクロールバック、Shift+Returnで改行する、マウスの操作をプログラムに渡す、外部ターミナルのアプリ" />
+              </figure>
+            </li>
+          </ol>
+
+          <div class="guide narrow" id="tmux-settings">
+            <h3>tmuxを快適に使う設定</h3>
+            <p class="guide-lead">そのままでも使えますが、サーバーの <code>~/.tmux.conf</code> に次の設定を入れておくと、ホイールでのスクロール、コピー、色が、内蔵ターミナルで素直に動きます。</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.tmux.conf</span>
+    <button class="code-btn code-copy" type="button" data-done="コピーしました">コピー</button>
+  </div>
+<pre><code># マウスを使う（ホイールでスクロール、クリックでペインを選ぶ）
+set -g mouse on
+# tmuxの中のプログラムがコピーしたものを、Macのクリップボードへ
+set -g set-clipboard on
+# 1600万色を通す
+set -as terminal-features ',xterm-256color:RGB'
+# ターミナルが前に出た・後ろに回ったことをプログラムに伝える
+set -g focus-events on
+# さかのぼれる行数と、Escの待ち時間
+set -g history-limit 50000
+set -sg escape-time 1
+# さかのぼる行がないときは、ホイールでコピーモードに入らない
+bind -n WheelUpPane if -F "#{||:#{alternate_on},#{pane_in_mode},#{mouse_any_flag}}" { send -M } { if -F "#{history_size}" { copy-mode -e } }</code></pre>
+</div>
+            <ul>
+              <li>書いたら、<code>tmux source-file ~/.tmux.conf</code> で読み込みます。色とフォーカスの設定は、セッションに入り直したときから効きます。</li>
+              <li><code>mouse on</code> がないと、Claude Codeなどの画面でホイールを回したとき、スクロールではなく入力の履歴が動きます。</li>
+              <li><code>set-clipboard on</code> で、Claude Codeの <code>/copy</code> などでコピーしたものが、Macのクリップボードに入ります。</li>
+            </ul>
+
+            <h4>選択とコピー</h4>
+            <ul>
+              <li><code>mouse on</code> のときにドラッグすると、tmuxが選択します。<kbd>⌥</kbd> か <kbd>⇧</kbd> を押しながらドラッグすると、内蔵ターミナル自身が選択し、<kbd>⌘C</kbd> でコピーできます。</li>
+              <li>ドラッグをいつも内蔵ターミナルの選択にしたいときは、「設定」の「ターミナル」で「マウスの操作をプログラムに渡す」をオフにします。</li>
+              <li>ホイールでさかのぼると、tmuxはコピーモードになります（右上に <code>[0/120]</code> のような表示）。<kbd>q</kbd> か <kbd>Esc</kbd>、または一番下までスクロールすると戻ります。</li>
+            </ul>
+
+            <h4>AIエージェントへの入力</h4>
+            <ul>
+              <li><kbd>⇧Return</kbd> で、Claude CodeやCodexの入力を送らずに改行できます（「Shift+Returnで改行する」、最初からオン）。</li>
+              <li>貼り付けた画像のパスは、そのまま <kbd>⌘V</kbd> で入力できます（「<a href="#ai">AIエージェントとの往復</a>」）。</li>
+            </ul>
+
+            <h4>このMacで使うには</h4>
+            <p>「このMacのフォルダ」のタブでは、内蔵ターミナルは使えません（App Storeのアプリは、このMacのシェルを直接動かせないためです）。このMacで内蔵ターミナルやtmuxを使うときは、「システム設定」→「一般」→「共有」で「リモートログイン」をオンにし、<code>localhost</code> への接続先を追加してください。</p>
+          </div>
+        </div>
+      </section>
 
       <section id="ai">
         <div class="wrap">
           <h2><span class="ph">AIエージェントとの往復が、</span><span class="ph">手の届く距離に。</span></h2>
           <p class="section-lead">
-            サーバーの上でAIに作業を任せると、画面を見せたり、書き換わったファイルを確かめたり、立ち上がった画面をブラウザで開いたりと、ファイルのやり取りが何度も起きます。SSHFilerは、その往復を同じウインドウで済ませるために作っています。
+            サーバーの上でAIに作業を任せると、画面を見せたり、書き換わったファイルを確かめたり、立ち上がった画面をブラウザで開いたりと、やり取りが何度も起きます。SSHFilerは、その往復を同じウインドウで済ませるために作っています。
           </p>
           <ol class="steps">
             <li>
               <div class="text">
                 <h3>見せたい画面を撮って <kbd>⇧⌘V</kbd></h3>
-                <p>クリップボードの画像やファイルを、接続先ごとに決めた「貼り付け先」に置きます。名前は <code>paste-20261128-103112.png</code> のように日付入りなので、何枚貼っても重なりません。</p>
+                <p>クリップボードの画像やファイルを、接続先ごとに決めた「貼り付け先」に置きます。名前は <code>paste-20261204-021214.png</code> のように日付入りなので、何枚貼っても重なりません。</p>
                 <p>ツールバーの <i class="ico-i i-paste"></i> からも貼り付けられます。</p>
               </div>
               <figure>
                 <img class="shot" src="assets/shots/ja-pasted.jpg" width="1280" height="800" loading="lazy"
-                  alt="tmpフォルダに貼り付けた画像が選ばれ、ステータスバーに「1 項目をペーストしました。」と表示されている" />
+                  alt="tmpフォルダに貼り付けた画像が選ばれてプレビューされ、ステータスバーに「1 項目をペーストしました。」と表示されている" />
                 <figcaption>貼り付けたファイルが選ばれ、プレビューに表示されます。</figcaption>
               </figure>
             </li>
             <li>
               <div class="text">
                 <h3>パスはもうコピー済み</h3>
-                <p>貼り付けたあと、そのファイルのフルパス（または相対パス）がクリップボードに入っています。エージェントのプロンプトで <kbd>⌘V</kbd> するだけです。</p>
-                <div class="prompt"><span class="acc">&gt;</span> この画面のずれを直して /home/dev/work/shop-app/tmp/paste-20261128-103112.png</div>
-                <p style="margin-top:16px">コピーするパスの種類とファイル名の形式は「設定」で変えられます。</p>
+                <p>貼り付けたあと、そのファイルのフルパス（または相対パス）がクリップボードに入っています。ターミナルのエージェントに <kbd>⌘V</kbd> するだけです。</p>
+                <div class="prompt"><span class="acc">&gt;</span> この画面のずれを直して /home/dev/work/shop-app/tmp/paste-20261204-021214.png</div>
+                <p style="margin-top:16px">コピーするパスの種類とファイル名の形式は「設定」の「一般」で変えられます。</p>
               </div>
               <figure>
-                <img class="shot narrow-shot" src="assets/shots/ja-settings.png" width="460" height="838" loading="lazy"
-                  alt="設定画面。AIの状態をタブに表示、AIの状況ウインドウを常に手前に表示、ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
+                <img class="shot natural narrow-shot" src="assets/shots/ja-settings.png" width="460" height="416" loading="lazy"
+                  alt="設定の「一般」。ペーストしたファイルの名前「paste-{date}」と、ペースト後にコピーするパス「フルパス」" />
               </figure>
             </li>
             <li>
               <div class="text">
                 <h3>書き換わったファイルを確かめる</h3>
-                <p>サイドバーに、Gitのブランチ、ステージ済み・変更・未追跡の数、リモートより何コミット進んでいるかが出ます。AIの作業がどこまで進んだかが、ひと目で分かります。</p>
+                <p>サイドバーに、Gitのブランチ、ステージ済み・変更の数、リモートより何コミット進んでいるかが出ます。AIの作業がどこまで進んだかが、ひと目で分かります。<code>.gitignore</code> で外したファイルやフォルダ（<code>node_modules</code> など）は、ツリーで薄く表示されます。</p>
                 <p>ファイルを選べば中身をプレビュー。<kbd>⌘E</kbd> で手元のエディタで開き、保存するとサーバーに書き戻します。</p>
               </div>
               <figure>
                 <img class="shot" src="assets/shots/ja-editing.jpg" width="1280" height="800" loading="lazy"
-                  alt="Cart.tsxのコードのプレビュー。サイドバーに編集中のファイル、Gitのブランチと変更の数、サーバーのCPU・メモリ" />
-                <figcaption>編集中のファイルはサイドバーに並び、書き戻しの状態（同期済みなど）が分かります。</figcaption>
+                  alt="Cart.tsxのコードのプレビュー。ツリーではdistとnode_modulesが薄く表示され、サイドバーにGitのブランチと変更の数、サーバーのCPU・メモリ" />
               </figure>
             </li>
             <li>
@@ -113,27 +272,15 @@
             </li>
             <li>
               <div class="text">
-                <h3>そのフォルダから、ターミナルへ</h3>
-                <p><kbd>⇧⌘T</kbd> で、その接続先にターミナルでログインします。見ていたフォルダへ移動するコマンドがコピーされているので、ログイン後に <kbd>⌘V</kbd> と Return を押せば、そこでエージェントを起動できます。</p>
-                <p>保存したパスワードをターミナルに渡すことはありません。iTerm2を使うなら、スクリプトを入れておくと、「AIの状況」から会話を選んだときにこのタブを前に出せます（「<a href="#ai-status">タブにAIの状態を出す</a>」）。</p>
-              </div>
-              <figure>
-                <img class="shot" src="assets/shots/ja-terminal-hint.jpg" width="1280" height="800" loading="lazy"
-                  alt="ステータスバーに「ログインしたら ⌘V と Return で ~/work/shop-app/tmp に移動できます」と表示されている" />
-                <figcaption>次にすることは、ステータスバーに表示されます。</figcaption>
-              </figure>
-            </li>
-            <li>
-              <div class="text">
                 <h3>どのAIが、返事を待っているか</h3>
-                <p>「設定」で「AIの状態をタブに表示」をオンにすると、タブの2行目に、そのフォルダで動いているClaude CodeやCodexの状態が出ます。作業中は青から紫へ流れる色で表示されるので、いくつものサーバーで作業を任せていても、手が空いたものから順に見に行けます。</p>
-                <p>メインのウインドウを閉じていても、小さな「AIの状況」ウインドウ、通知、Dockのバッジ、メニューバーのアイコンの丸で分かります。「AIの状況」ウインドウには、それぞれの会話の最後のやりとりも出ます。</p>
+                <p>タブの2行目とサイドバーに、Claude CodeやCodexの状態が出ます。作業中は青から紫へ流れる色、許可待ちは赤。いくつものサーバーで作業を任せていても、手が空いたものから順に見に行けます。</p>
+                <p>メインのウインドウを閉じていても、小さな「AIの状況」ウインドウ（<kbd>⌥⌘A</kbd>）、通知、Dockのバッジ、メニューバーで分かります。会話を選べば、そのエージェントが動いているターミナルに切り替わります。</p>
                 <p>hooksを使えば、「許可待ち」「完了」のように、出す文字と色も決められます。くわしくは「<a href="#ai-status">タブにAIの状態を出す</a>」をご覧ください。</p>
               </div>
               <figure>
-                <img class="shot natural" src="assets/shots/ja-ai-tabs.png" width="520" height="52" loading="lazy"
-                  alt="4つのタブ。claude ×2 - 作業中、codex - 許可待ち（赤）、claude - 完了（緑）、そしてAIが動いていないnas" />
-                <figcaption>サーバーごとのタブに、それぞれのAIの状態が並びます。</figcaption>
+                <img class="shot natural" src="assets/shots/ja-ai-window.png" width="380" height="470" loading="lazy"
+                  alt="「AIの状況」ウインドウ。dev-boxのclaude - busy（tmux: shop）、gpu-01のclaude - 許可待ち（tmux: api）、stagingのclaude - 完了。それぞれ題名と最後のやりとり" />
+                <figcaption>タブごとに、会話の状態と最後のやりとりが並びます。</figcaption>
               </figure>
             </li>
           </ol>
@@ -143,8 +290,8 @@
             <p class="guide-lead">いくつものサーバーでClaude CodeやCodexに作業を任せていても、どれが作業中で、どれが返事を待っているかがタブで分かります。設定のしかたと、hooksで好きな文字と色を出す方法です。</p>
 <h4>使い方</h4>
         <ol>
-          <li>アプリの「設定」で「AIの状態をタブに表示」をオンにします。</li>
-          <li>タブが2行になり、2行目に、そのタブで見ているフォルダで動いているClaude CodeやCodexの状態が、<code>claude - busy</code> のように出ます。どちらも動いていないタブは、名前だけが出ます。</li>
+          <li>アプリの「設定」の「AIの状況」で「AIの状態をタブに表示」をオンにします。</li>
+          <li>タブが2行になり、2行目に（サイドバーにも）、そのタブで見ているフォルダで動いているClaude CodeやCodexの状態が、<code>claude - busy</code> のように出ます。どちらも動いていないタブは、名前だけが出ます。</li>
         </ol>
         <p>タブのフォルダと同じフォルダ、その中のフォルダ、またはタブのフォルダを含むフォルダで動いているものが対象です。いくつもあるときは、タブのフォルダに一番近いものを出します。</p>
         <p class="callout">ローカルフォルダのタブでは、このMacの <code>~/.claude</code> と <code>~/.codex</code> フォルダを読むために、それぞれ一度だけ許可が必要です。表示されたパネルで、そのフォルダを選んでください。あとから許可するときは「設定」の「~/.claude へのアクセスを許可…」「~/.codex へのアクセスを許可…」を押します。</p>
@@ -216,13 +363,14 @@
         <h5>会話から、ターミナルへ</h5>
         <p>「AIの状況」ウインドウやメニューバーのメニューで会話を選ぶか、通知をクリックすると、その会話に答えるターミナルを前に出します。</p>
         <ul>
-          <li><strong>iTerm2（下のスクリプトを入れたとき）</strong>：SSHFilerの「ターミナルで開く」（<kbd>⇧⌘T</kbd>）で開いたiTerm2のタブそのものを前に出します。サーバーでもローカルフォルダでも同じです。</li>
+          <li><strong>内蔵ターミナル</strong>：そのターミナルに切り替えます。tmuxの中で動いている会話なら、ほかのターミナルで始めたものでも、内蔵ターミナルでそのセッションに入ります。</li>
+          <li><strong>iTerm2（下のスクリプトを入れたとき）</strong>：SSHFilerの「ターミナルを開く…」の「ターミナル」（<kbd>⇧⌘T</kbd>）で開いたiTerm2のタブそのものを前に出します。サーバーでもローカルフォルダでも同じです。</li>
           <li><strong>ターミナルや、そのほかのアプリ</strong>：そのアプリが動いていれば、アプリを前に出します。どのタブかまでは選べないので、SSHFilerのタブも開きます。</li>
-          <li>SSHFilerを起動し直す前に開いたタブや、自分で開いたタブは分からないので、アプリを前に出すだけになります。1つのタブから2つ以上開いたときは、最後に開いたものを前に出します。</li>
+          <li>tmuxの外で動いていて、SSHFilerを起動し直す前に開いたタブや自分で開いたタブで動いている会話は、どのターミナルか分からないので、アプリを前に出すだけになります（サイドバーでは薄く表示されます）。1つのタブから2つ以上開いたときは、最後に開いたものを前に出します。</li>
         </ul>
         <p>iTerm2のタブを前に出すには、SSHFiler用のスクリプトを入れます。App Storeのアプリは、ほかのアプリを直接操作できません。あなたが置いたスクリプトだけが、iTerm2を操作できます。</p>
         <ol>
-          <li>「設定」の「ターミナルで開く」で、ターミナルのアプリをiTerm2にします。</li>
+          <li>「設定」の「ターミナル」の「外部ターミナル」で、「ターミナルのアプリ」をiTerm2にします。</li>
           <li>同じ欄の「スクリプトを入れる…」を押し、表示されたフォルダのまま「入れる」を押します。手で入れるときは、下のスクリプトを <code>~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</code> として保存します（Finderで <kbd>⇧⌘G</kbd> を押し、このフォルダを開きます）。</li>
           <li>サーバーのタブで <kbd>⇧⌘T</kbd> を押します。初めてのときは「“SSHFiler”から“iTerm”を制御しようとしています」と表示されるので、「OK」を押します。</li>
         </ol>
@@ -445,19 +593,18 @@ exit 0</code></pre>
       <section id="toolbar">
         <div class="wrap">
           <h2>ツールバーから、すべての入口へ。</h2>
-          <p class="section-lead">よく使う操作は、ウインドウ上部のボタンとショートカットにまとまっています。</p>
+          <p class="section-lead">よく使う操作は、ウインドウ上部のボタンとショートカットにまとまっています。ボタンは、そのとき出している画面で使えるものだけが並びます。</p>
           <figure class="strip">
-            <img src="assets/shots/ja-toolbar.png" width="1280" height="70" alt="SSHFilerのタブバーとツールバー" loading="lazy" />
+            <img src="assets/shots/ja-toolbar.png" width="1280" height="84" alt="SSHFilerのタブバーとツールバー" loading="lazy" />
           </figure>
           <ul class="tools">
             <li><i class="ico i-add"></i><b>接続先・フォルダを追加</b><span>タブバーの「＋」から、新しい接続先、登録済みの接続先、このMacのフォルダを開きます。</span></li>
-            <li><i class="ico i-settings"></i><b>設定<kbd>⌘,</kbd></b><span>外観、隠しファイル、ペーストの名前とパス、ファイルを開くアプリ、ターミナルのアプリなど。</span></li>
-            <li><i class="ico i-home"></i><b>最初に開くフォルダに戻る</b><span>接続先ごとに決めたフォルダへ、ツリーを戻します。</span></li>
-            <li><i class="ico i-refresh"></i><b>更新</b><span>開いているフォルダを読み直します。</span></li>
-            <li><i class="ico i-terminal"></i><b>ターミナルで開く<kbd>⇧⌘T</kbd></b><span>その接続先にターミナルでログインします。ローカルフォルダなら、そのフォルダを開きます。</span></li>
+            <li><i class="ico i-settings"></i><b>設定<kbd>⌘,</kbd></b><span>外観、隠しファイル、ペーストの名前とパス、AIの状況、ファイルを開くアプリ、ターミナルなど。</span></li>
+            <li><i class="ico i-refresh"></i><b>更新<kbd>⌘R</kbd></b><span>開いているフォルダを読み直します。</span></li>
             <li><i class="ico i-link"></i><b>URLを開く<kbd>⇧⌘O</kbd></b><span>サーバー上のURLを、ポート転送を通して手元のブラウザで開きます。</span></li>
             <li><i class="ico i-paste"></i><b>定位置にペースト<kbd>⇧⌘V</kbd></b><span>クリップボードの画像やファイルを「貼り付け先」に置き、パスをコピーします。</span></li>
             <li><i class="ico i-preview"></i><b>プレビューを表示・隠す<kbd>⌥⌘P</kbd></b><span>右のプレビューを開け閉めします。幅と表示はタブごとに覚えています。</span></li>
+            <li><i class="ico i-terminal"></i><b>ターミナルだけ・ファイルの横に</b><span>ターミナルを出しているときは、プレビューのボタンの代わりに出ます。ターミナルを大きく出すか、フォルダツリーの横に並べるかを切り替えます。</span></li>
           </ul>
         </div>
       </section>
@@ -471,10 +618,10 @@ exit 0</code></pre>
             <div class="wide">
               <div>
                 <h3>右クリックで、ファイル操作をひととおり</h3>
-                <p>新規フォルダ、コピーとペースト、アップロードとダウンロード、名前の変更、編集、フルパス・相対パスのコピー、よく使う場所への追加、削除。Finderからのドラッグ＆ドロップや、タブの間のドラッグでもコピーできます。</p>
+                <p>新規フォルダ、コピーとペースト、アップロードとダウンロード、名前の変更、編集、フルパス・相対パスのコピー、よく使う場所への追加、ターミナルで編集、削除。Finderからのドラッグ＆ドロップや、タブの間のドラッグでもコピーできます。</p>
               </div>
               <img class="shot" src="assets/shots/ja-context.jpg" width="1280" height="800" loading="lazy"
-                alt="ファイルの右クリックメニュー。新規フォルダ、コピー、ここにペースト、アップロード、編集、名前を変更、ダウンロード、フルパスをコピー、相対パスをコピー、よく使う場所に追加、ターミナルで開く、削除" />
+                alt="ファイルの右クリックメニュー。新規フォルダ、コピー、ここにペースト、アップロード、編集、名前を変更、ダウンロード、フルパスをコピー、相対パスをコピー、よく使う場所に追加、内蔵ターミナルで編集、ターミナルで編集、削除" />
             </div>
 
             <div class="wide">
@@ -519,22 +666,33 @@ exit 0</code></pre>
               <ul>
                 <li>テキストや画像を、ダウンロードせずにプレビュー</li>
                 <li>手元のエディタで開き、保存するとサーバーに書き戻し。拡張子ごとに開くアプリを選べます</li>
+                <li>内蔵ターミナルのエディタ（<code>vim</code>、<code>nano</code> など）でも開けます</li>
                 <li>サーバー側でも変更されていたら、どちらを残すか選べます</li>
+              </ul>
+            </div>
+            <div class="feature">
+              <h3>ターミナル</h3>
+              <ul>
+                <li>タブの中の内蔵ターミナル。いくつでも開けます</li>
+                <li>tmuxのセッションを作る・戻る・終わらせるを、サイドバーから</li>
+                <li>tmuxの画面分割とウインドウの切り替えを、ボタンで</li>
+                <li>フォント、配色（グリーンスクリーンや好きな色も）、スクロールバック</li>
+                <li>ターミナルやiTerm2など、いつものアプリでも開けます</li>
               </ul>
             </div>
             <div class="feature">
               <h3>Gitとサーバーの状態</h3>
               <ul>
                 <li>ブランチ、コミット、ステージ済み・変更・未追跡の数、先行・遅れのコミット数</li>
+                <li><code>.gitignore</code> で外したものは、ツリーで薄く表示</li>
                 <li>CPU、GPU、メモリ、ストレージ、ロードアベレージを数秒ごとに（macOSとLinuxのサーバー、このMac）</li>
-                <li>どこにつながっているか（ユーザー@ホスト、フォルダ）をいつも表示</li>
-                <li>タブに、Claude CodeやCodexの状態（作業中、許可待ちなど）を表示（<a href="#ai-status">設定のしかた</a>）</li>
+                <li>タブとサイドバーに、Claude CodeやCodexの状態（作業中、許可待ちなど）を表示（<a href="#ai-status">設定のしかた</a>）</li>
               </ul>
             </div>
             <div class="feature">
               <h3>使い心地</h3>
               <ul>
-                <li>タブごとに、ペインの幅、プレビューの表示、スクロール位置を覚えています</li>
+                <li>タブごとに、ペインの幅、プレビューの表示、ターミナルの出し方、スクロール位置を覚えています</li>
                 <li>タブやフォルダの上でドラッグを止めると開きます</li>
                 <li>回線が切れても自動で再接続。アカウント登録・解析・追跡なし</li>
               </ul>
@@ -571,9 +729,13 @@ exit 0</code></pre>
             <dt>サーバーに何かインストールする必要はありますか？</dt>
             <dd>ありません。SSHでログインできれば使えます。サーバーの状態の表示も、OSに最初から入っているコマンドだけで読み取ります。</dd>
             <dt>Claude Code や Codex と連携する設定は必要ですか？</dt>
-            <dd>いりません。SSHFilerはファイルを置いてパスをコピーするところまでを受け持ち、エージェントにはいつもどおり貼り付けるだけです。どのエージェントやエディタとも組み合わせられます。タブにAIの状態を出す機能も、設定でオンにするだけで使えます。</dd>
+            <dd>いりません。SSHFilerはファイルを置いてパスをコピーするところまでと、ターミナルを受け持ち、エージェントにはいつもどおり貼り付けるだけです。どのエージェントやエディタとも組み合わせられます。タブにAIの状態を出す機能も、設定でオンにするだけで使えます。</dd>
+            <dt>tmuxは必要ですか？</dt>
+            <dd>いりません。内蔵ターミナルはtmuxなしでも使えます。サーバーにtmuxが入っていれば「内蔵ターミナル＋tmux」が選べるようになり、アプリを閉じても作業がサーバーで続きます。</dd>
+            <dt>このMacでも内蔵ターミナルを使えますか？</dt>
+            <dd>「システム設定」の「リモートログイン」をオンにし、<code>localhost</code> への接続先を追加すると使えます。「このMacのフォルダ」のタブでは、内蔵ターミナルは使えません（<a href="#tmux-settings">くわしく</a>）。</dd>
             <dt>対応しているサーバーは？</dt>
-            <dd>SFTPが使えるSSHサーバーなら、ファイル操作とポート転送が使えます。CPUやメモリなどの状態の表示は、macOSとLinuxのサーバーに対応しています。</dd>
+            <dd>SFTPが使えるSSHサーバーなら、ファイル操作、内蔵ターミナル、ポート転送が使えます。CPUやメモリなどの状態の表示は、macOSとLinuxのサーバーに対応しています。</dd>
             <dt>パスワードはどこに保存されますか？</dt>
             <dd>お使いのMacのキーチェーンにだけ保存されます。外部に送ることはありません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</dd>
           </dl>

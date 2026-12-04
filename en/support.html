@@ -57,10 +57,19 @@
         <ul>
           <li>In the app's Settings, set “After pasting, copy” to Full Path or Relative Path. Files you paste with <kbd>⇧⌘V</kbd> then leave their path on the clipboard. The pasted file name pattern (it can include <code>{date}</code>) is in Settings too.</li>
           <li>The paste folder is set per connection in Connection Settings.</li>
-          <li>After <kbd>⇧⌘T</kbd> logs you in from Terminal, press <kbd>⌘V</kbd> and Return to go to the folder you were looking at.</li>
+          <li>After Open Terminal… › Terminal (<kbd>⇧⌘T</kbd>) in the sidebar logs you in with your usual terminal app, press <kbd>⌘V</kbd> and Return to go to the folder you were looking at.</li>
           <li>Tabs can show what Claude Code or Codex is doing (working, waiting for approval, and so on). See <a href="index.html#ai-status">AI status in tabs</a> to set it up.</li>
         </ul>
 
+        <h2>The built-in terminal and tmux</h2>
+        <ul>
+          <li>No Built-in Terminal + tmux? The server has no tmux (SSHFiler looks for <code>tmux</code>, <code>/opt/homebrew/bin/tmux</code> and <code>/usr/local/bin/tmux</code>). Install tmux on the server, then open the tab again.</li>
+          <li>tmux Sessions lists only the sessions running in the tab's folder (and below it).</li>
+          <li>If the terminal seems stuck with something like <code>[0/0]</code> at the top right, tmux is in copy mode: <kbd>q</kbd> or <kbd>Esc</kbd> leaves it. To keep the wheel from entering it, see <a href="index.html#tmux-settings">tmux settings that help</a>.</li>
+          <li>If the wheel moves through Claude Code's input history instead of scrolling, put <code>set -g mouse on</code> in the server's <code>~/.tmux.conf</code>.</li>
+          <li>If a drag won't select text, drag with <kbd>⌥</kbd> held.</li>
+          <li>Tabs for a folder on this Mac have no built-in terminal. To use it on this Mac, turn on Remote Login in System Settings › General › Sharing, and add a connection to <code>localhost</code>.</li>
+        </ul>
         <h2>“The server's key has changed”</h2>
         <p>Choose Trust the New Key only if you know why, for example the server was replaced or reinstalled. Otherwise, don't connect.</p>
 

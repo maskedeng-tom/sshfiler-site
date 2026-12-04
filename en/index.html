@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SSHFiler — the SSH file manager for Macs that works alongside your AI agents</title>
-    <meta name="description" content="SSHFiler is a Mac file manager for your servers over SSH. Paste a screenshot and its path is on your clipboard, ready for Claude Code or Codex running on the server." />
+    <title>SSHFiler — one Mac window for files, terminals and AI agents on your servers</title>
+    <meta name="description" content="SSHFiler gathers the files behind SSH, a built-in terminal that speaks tmux, and the status of Claude Code and Codex into one tab per server. Paste a screenshot and its path is on your clipboard, ready for your agent." />
     <link rel="icon" href="../assets/favicon.png" />
     <link rel="alternate" hreflang="ja" href="../index.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,10 +17,11 @@
       <div class="wrap">
         <a class="brand" href="index.html"><img src="../assets/icon-256.png" alt="" width="32" height="32" />SSHFiler</a>
         <nav>
-          <a href="#ai">With AI</a>
-          <a href="#toolbar">Toolbar</a>
+          <a href="#workspace">Many servers</a>
+          <a href="#terminal">Terminal &amp; tmux</a>
+          <a href="#ai">With AI agents</a>
           <a href="#features">Features</a>
-          <a href="#pricing">Free and Pro</a>
+          <a href="#pricing">Free &amp; Pro</a>
           <a href="support.html">Support</a>
           <a href="../index.html" lang="ja">日本語</a>
         </nav>
@@ -31,9 +32,9 @@
       <div class="hero">
         <div class="wrap">
           <div>
-            <h1>Hand files to the AI working on your server.</h1>
+            <h1><span class="ph">One window</span> <span class="ph">for building with</span> <span class="ph">AI on your servers.</span></h1>
             <p class="lead">
-              SSHFiler is a Mac file manager that treats the files behind SSH like a folder on your desk. Paste a screenshot and it lands on the server with its path already on your clipboard, ready to drop into Claude Code or Codex.
+              SSHFiler brings the files behind SSH, a terminal that speaks tmux, and your AI agents together in one Mac window. Each server gets a tab: browse its files, work in tmux beside them, and see at a glance what Claude Code or Codex is up to.
             </p>
             <div class="cta">
               <span class="badge" aria-label="Coming soon to the Mac App Store">
@@ -46,59 +47,217 @@
 
           <div class="demo">
             <img class="shot" src="../assets/shots/en-main-image.jpg" width="1280" height="800"
-              alt="SSHFiler: the server's connection, Git and load on the left, the folder tree in the middle, a pasted screenshot in the preview on the right" />
-            <div class="term" role="img" aria-label="Terminal: the pasted image's path given to Claude Code">
-              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dev@dev-box: ~/work/shop-app</span></div>
-<pre aria-hidden="true"><span class="dim">~/work/shop-app $</span> claude
-<span class="acc">&gt;</span> The cart total is out of line. Fix it
-  <span class="typed">tmp/paste-20261128-103112.png</span><span class="cursor"></span>
-<span class="after"><span class="dim">● Read the image. Editing src/Cart.tsx…</span></span></pre>
-            </div>
+              alt="SSHFiler: the sidebar lists a terminal with Claude Code busy in it, the folder tree is in the middle, and a built-in terminal in tmux is on the right under the tmux key bar" />
           </div>
         </div>
       </div>
+
+      <section id="workspace">
+        <div class="wrap">
+          <h2><span class="ph">Many servers,</span> <span class="ph">one window.</span></h2>
+          <p class="section-lead">
+            A dev box, a GPU machine, staging. With agents at work on several servers, terminal windows and SSH logins pile up. SSHFiler gathers them into one tab per connection, so looking at files, typing in a terminal and checking on your agents all happen in one place.
+          </p>
+          <div class="detail">
+            <div class="wide">
+              <div>
+                <h3>Everything about a server, in its tab</h3>
+                <p>Choose a tab and the sidebar lists that connection's files, built-in terminals, tmux sessions and the AI agents running there. Once connected, there are no passwords to type again and no <code>ssh</code> to run again. Dropped connections come back by themselves.</p>
+              </div>
+              <img class="shot" src="../assets/shots/en-multi.jpg" width="1280" height="800" loading="lazy"
+                alt="The gpu-01 tab: a built-in terminal in the tmux session api, where Claude Code waits for approval; in the sidebar, the agent and its last exchange sit under the terminal" />
+            </div>
+
+            <figure>
+              <img class="shot natural" src="../assets/shots/en-sidebar-terminals.png" width="240" height="235" loading="lazy"
+                alt="The sidebar: the connection, a terminal (~/work/shop-app) with claude - busy in it, Open Terminal…, and the tmux session logs" />
+              <h3>The sidebar takes you there</h3>
+              <p>The connection at the top shows the files; a terminal shows that terminal. Under each terminal are the agents running in it, with their last exchange.</p>
+            </figure>
+            <figure>
+              <img class="shot natural" src="../assets/shots/en-ai-tabs.png" width="560" height="48" loading="lazy"
+                alt="Four tabs: dev-box claude - busy, gpu-01 claude - Needs approval in red, staging claude - Done in green, and nas" />
+              <h3>Tabs tell you who is free</h3>
+              <p>Each tab's second line shows what Claude Code or Codex is doing in its folder: red when it needs approval, green when done. An agent stopping in a tab you are not looking at won't go unnoticed (see <a href="#ai-status">AI status in tabs</a>).</p>
+            </figure>
+
+            <div class="wide">
+              <div>
+                <h3>Files and terminal, side by side or one at a time</h3>
+                <p>The button at the right end of the toolbar shows the terminal on its own, or beside the folder tree. Select a file to preview it; choose the terminal again to go back. Each tab remembers how you had it.</p>
+                <p>Which comes first is set in Settings › Terminal › Show a terminal.</p>
+              </div>
+              <img class="shot" src="../assets/shots/en-terminal.jpg" width="1280" height="800" loading="lazy"
+                alt="The terminal shown on its own, split by tmux: Claude Code on the left, git status on the right" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="terminal">
+        <div class="wrap">
+          <h2><span class="ph">A built-in terminal,</span> <span class="ph">with tmux.</span></h2>
+          <p class="section-lead">
+            When the server has tmux, terminals can open inside it. Quit the app, close your Mac, lose the connection: the work goes on on the server, and you pick it up where you left it. Just right for handing an agent hours of work. And you don't need to know tmux's commands.
+          </p>
+          <ol class="steps">
+            <li>
+              <div class="text">
+                <h3>Open a terminal</h3>
+                <p>Choose from Open Terminal… in the sidebar.</p>
+                <ul>
+                  <li><strong>Built-in Terminal</strong> (<kbd>⌥⇧⌘T</kbd>): a login shell in the tab's folder.</li>
+                  <li><strong>Built-in Terminal + tmux</strong>: shown only when the server has tmux. Creates the tmux session named in Session and goes in; if one with that name exists, attaches to it. Each tab remembers the name, and <span aria-label="down arrow">▾</span> lists the sessions on the server.</li>
+                  <li><strong>Terminal</strong> (<kbd>⇧⌘T</kbd>): logs in with your usual terminal app (see <a href="#external-terminal">Your own terminal too</a>).</li>
+                </ul>
+              </div>
+              <figure>
+                <img class="shot natural" src="../assets/shots/en-open-terminal.png" width="500" height="130" loading="lazy"
+                  alt="Open Terminal…: Built-in Terminal ⌥⇧⌘T, Built-in Terminal + tmux with Session main, Terminal ⇧⌘T" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>Back into a tmux session</h3>
+                <p>The sidebar's tmux Sessions lists the sessions running in the tab's folder. Choose one and a built-in terminal goes into it: no <code>tmux attach</code> to type.</p>
+                <p>Sessions with an agent in them are listed under Agents, and sessions a built-in terminal shows sit under that terminal. Choose an agent to go into its session.</p>
+                <p>End a session you no longer need with the <span aria-label="cross">✕</span> beside it. Whatever runs in it ends too, so you are asked first.</p>
+              </div>
+              <figure>
+                <img class="shot natural" src="../assets/shots/en-sidebar-agent.png" width="240" height="135" loading="lazy"
+                  alt="Under a terminal in the sidebar: claude - Needs approval, its title Add coupon endpoint, and its last prompt and reply" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>Split the screen with a click</h3>
+                <p>A built-in terminal in tmux has the tmux key bar above it. The keys are the ones you would type after <kbd>⌃B</kbd>, and they do the same.</p>
+                <ul class="keys">
+                  <li><kbd>%</kbd> <kbd>"</kbd>: Split left and right, top and bottom</li>
+                  <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>: Move to the next pane</li>
+                  <li><kbd>z</kbd>: Zoom the pane in and out</li>
+                  <li><kbd>space</kbd>: Next pane layout</li>
+                  <li><kbd>c</kbd> <kbd>n</kbd> <kbd>p</kbd>: New window, next window, previous window</li>
+                  <li><kbd>0</kbd>–<kbd>9</kbd>: Go to that window (one key for each window there is)</li>
+                </ul>
+                <p style="margin-top:16px">The bar tells the server's tmux directly, so it works even if you moved the prefix off <kbd>⌃B</kbd>.</p>
+              </div>
+              <figure>
+                <img class="shot natural" src="../assets/shots/en-tmux-bar.png" width="400" height="30" loading="lazy"
+                  alt="The tmux key bar: % &quot; ← → ↑ ↓ z space c n p 0" />
+              </figure>
+            </li>
+            <li>
+              <div class="text">
+                <h3>Edit a file in the terminal</h3>
+                <p>Edit in Built-in Terminal, in a text file's context menu, opens a built-in terminal with the file in an editor. Choose the editor in Settings › Terminal › Editor for text files (<code>$EDITOR</code>, <code>vim</code>, <code>nano</code> and so on, else <code>vi</code>).</p>
+                <p>To edit in an app on your Mac, press <kbd>⌘E</kbd> (Edit). Saving writes it back to the server.</p>
+              </div>
+              <figure>
+                <img class="shot" src="../assets/shots/en-context.jpg" width="1280" height="800" loading="lazy"
+                  alt="Cart.tsx's context menu: Edit, Rename, Copy Full Path, Edit in Built-in Terminal, Edit in Terminal and more" />
+              </figure>
+            </li>
+            <li id="external-terminal">
+              <div class="text">
+                <h3>Your own terminal too</h3>
+                <p><kbd>⇧⌘T</kbd> logs in to the server with your usual app, such as Terminal or iTerm2. The <code>cd</code> to the folder you were looking at is on the clipboard: after logging in, <kbd>⌘V</kbd> and Return, and you start there.</p>
+                <p>Saved passwords are never handed to the terminal. With iTerm2 and its script, choosing a conversation in AI Status brings its tab to the front (see <a href="#ai-status">AI status in tabs</a>).</p>
+              </div>
+              <figure>
+                <img class="shot natural narrow-shot" src="../assets/shots/en-settings-terminal.png" width="460" height="861" loading="lazy"
+                  alt="Settings › Terminal: Show a terminal, Editor for text files, Font, Colors, Scrollback, Shift-Return inserts a new line, Send the mouse to programs, and the external Terminal app" />
+              </figure>
+            </li>
+          </ol>
+
+          <div class="guide narrow" id="tmux-settings">
+            <h3>tmux settings that help</h3>
+            <p class="guide-lead">It works as it is, but with these lines in the server's <code>~/.tmux.conf</code>, wheel scrolling, copying and colours just work in the built-in terminal.</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-name">~/.tmux.conf</span>
+    <button class="code-btn code-copy" type="button" data-done="Copied">Copy</button>
+  </div>
+<pre><code># Use the mouse (the wheel scrolls, a click picks a pane)
+set -g mouse on
+# What programs in tmux copy goes to the Mac's clipboard
+set -g set-clipboard on
+# Pass 24-bit colour through
+set -as terminal-features ',xterm-256color:RGB'
+# Tell programs when the terminal comes to the front or goes behind
+set -g focus-events on
+# More lines to scroll back, and no wait after Esc
+set -g history-limit 50000
+set -sg escape-time 1
+# With nothing to scroll back to, the wheel does not enter copy mode
+bind -n WheelUpPane if -F "#{||:#{alternate_on},#{pane_in_mode},#{mouse_any_flag}}" { send -M } { if -F "#{history_size}" { copy-mode -e } }</code></pre>
+</div>
+            <ul>
+              <li>Load it with <code>tmux source-file ~/.tmux.conf</code>. The colour and focus settings apply once you go into the session again.</li>
+              <li>Without <code>mouse on</code>, the wheel in Claude Code and the like moves through your input history instead of scrolling.</li>
+              <li>With <code>set-clipboard on</code>, what Claude Code's <code>/copy</code> copies lands on your Mac's clipboard.</li>
+            </ul>
+
+            <h4>Selecting and copying</h4>
+            <ul>
+              <li>With <code>mouse on</code>, a drag is tmux's selection. Drag with <kbd>⌥</kbd> or <kbd>⇧</kbd> held, and the built-in terminal selects instead, ready for <kbd>⌘C</kbd>.</li>
+              <li>To have a plain drag always select in the built-in terminal, turn off Settings › Terminal › Send the mouse to programs.</li>
+              <li>Scrolling back puts tmux in copy mode (<code>[0/120]</code> at the top right). <kbd>q</kbd> or <kbd>Esc</kbd>, or scrolling to the bottom, leaves it.</li>
+            </ul>
+
+            <h4>Typing to your agent</h4>
+            <ul>
+              <li><kbd>⇧Return</kbd> starts a new line in Claude Code or Codex instead of sending (Shift-Return inserts a new line, on from the start).</li>
+              <li>The path of a pasted image is one <kbd>⌘V</kbd> away (see <a href="#ai">round trips with your agent</a>).</li>
+            </ul>
+
+            <h4>On this Mac</h4>
+            <p>Tabs for a folder on this Mac have no built-in terminal (an App Store app can't run this Mac's shell itself). To use the built-in terminal and tmux on this Mac, turn on Remote Login in System Settings › General › Sharing, and add a connection to <code>localhost</code>.</p>
+          </div>
+        </div>
+      </section>
 
       <section id="ai">
         <div class="wrap">
           <h2>Every round trip with your agent, within reach.</h2>
           <p class="section-lead">
-            When an AI agent works on your server, files go back and forth all day: a screenshot to show it, the files it changed to check, the app it started to open in a browser. SSHFiler is built so every one of those trips happens in one window.
+            When an AI agent works on your server, things go back and forth all day: a screenshot to show it, the files it changed to check, the app it started to open in a browser. SSHFiler is built so every one of those trips happens in one window.
           </p>
           <ol class="steps">
             <li>
               <div class="text">
                 <h3>Take a screenshot, press <kbd>⇧⌘V</kbd></h3>
-                <p>The image or files on your clipboard go into the connection's paste folder, named with the date and time like <code>paste-20261128-103112.png</code>, so pastes never collide.</p>
+                <p>The image or files on your clipboard go into the connection's paste folder, named with the date and time like <code>paste-20261204-021813.png</code>, so pastes never collide.</p>
                 <p>The <i class="ico-i i-paste"></i> button in the toolbar does the same.</p>
               </div>
               <figure>
                 <img class="shot" src="../assets/shots/en-pasted.jpg" width="1280" height="800" loading="lazy"
-                  alt="The pasted image is selected in the tmp folder; the status bar says Pasted 1 item." />
+                  alt="The pasted image is selected in the tmp folder and previewed; the status bar says Pasted 1 item." />
                 <figcaption>The pasted file is selected and shown in the preview.</figcaption>
               </figure>
             </li>
             <li>
               <div class="text">
                 <h3>The path is already copied</h3>
-                <p>After pasting, the file's full path (or relative path) is on your clipboard. Just press <kbd>⌘V</kbd> in the agent's prompt.</p>
-                <div class="prompt"><span class="acc">&gt;</span> fix the misaligned total in /home/dev/work/shop-app/tmp/paste-20261128-103112.png</div>
-                <p style="margin-top:16px">Which path is copied, and the file name pattern, are in Settings.</p>
+                <p>After pasting, the file's full path (or relative path) is on your clipboard. Just press <kbd>⌘V</kbd> at the agent's prompt in the terminal.</p>
+                <div class="prompt"><span class="acc">&gt;</span> fix the misaligned total in /home/dev/work/shop-app/tmp/paste-20261204-021813.png</div>
+                <p style="margin-top:16px">Which path is copied, and the file name pattern, are in Settings › General.</p>
               </div>
               <figure>
-                <img class="shot narrow-shot" src="../assets/shots/en-settings.png" width="460" height="838" loading="lazy"
-                  alt="Settings: Show AI status in tabs, Keep the AI status window on top, Pasted file name paste-{date}, After pasting, copy Full Path" />
+                <img class="shot natural narrow-shot" src="../assets/shots/en-settings.png" width="460" height="416" loading="lazy"
+                  alt="Settings › General: Pasted file name paste-{date}, After pasting, copy Full Path" />
               </figure>
             </li>
             <li>
               <div class="text">
                 <h3>Check what changed</h3>
-                <p>The sidebar shows the Git branch, how many files are staged, modified and untracked, and how far you are ahead of the remote, so you can see at a glance how far the agent got.</p>
+                <p>The sidebar shows the Git branch, how many files are staged and modified, and how far you are ahead of the remote, so you see at a glance how far the agent got. Files and folders <code>.gitignore</code> leaves out (like <code>node_modules</code>) are drawn faint in the tree.</p>
                 <p>Select a file to preview it. <kbd>⌘E</kbd> opens it in your own editor; saving writes it back to the server.</p>
               </div>
               <figure>
-                <img class="shot" src="../assets/shots/en-main-code.jpg" width="1280" height="800" loading="lazy"
-                  alt="Cart.tsx in the preview; the sidebar lists the file being edited, the Git branch and counts, and the server's CPU and memory" />
-                <figcaption>Files you are editing are listed in the sidebar with their sync state.</figcaption>
+                <img class="shot" src="../assets/shots/en-editing.jpg" width="1280" height="800" loading="lazy"
+                  alt="Cart.tsx in the preview; dist and node_modules are faint in the tree; the sidebar shows the Git branch and counts, and the server's CPU and memory" />
               </figure>
             </li>
             <li>
@@ -113,27 +272,15 @@
             </li>
             <li>
               <div class="text">
-                <h3>From this folder to Terminal</h3>
-                <p><kbd>⇧⌘T</kbd> logs in to the server in Terminal. The command to go to the folder you were looking at is on the clipboard: after logging in, <kbd>⌘V</kbd> and Return, and start your agent there.</p>
-                <p>Saved passwords are never handed to Terminal. With iTerm2 and its script, choosing a conversation in AI Status brings this tab back to the front (see <a href="#ai-status">AI status in tabs</a>).</p>
-              </div>
-              <figure>
-                <img class="shot" src="../assets/shots/en-terminal-hint.jpg" width="1280" height="800" loading="lazy"
-                  alt="The status bar says: After logging in, press ⌘V and Return to go to ~/work/shop-app/tmp." />
-                <figcaption>The status bar tells you what to do next.</figcaption>
-              </figure>
-            </li>
-            <li>
-              <div class="text">
                 <h3>See which agent is waiting for you</h3>
-                <p>Turn on “Show AI status in tabs” in Settings, and each tab gets a second line with what Claude Code or Codex is doing in its folder. Busy agents are shown in a colour that flows from blue to purple, so with work running on several servers, you can go to whichever one is free next.</p>
-                <p>With the main window closed, a small AI Status window, notifications, a Dock badge and a dot on the menu bar icon still tell you. The AI Status window also shows each conversation's last exchange.</p>
+                <p>Tabs and the sidebar show what Claude Code or Codex is doing: a colour flowing from blue to purple while busy, red when it needs approval. With work running on several servers, you can go to whichever is free first.</p>
+                <p>With the main window closed, the small AI Status window (<kbd>⌥⌘A</kbd>), notifications, a Dock badge and the menu bar still tell you. Choose a conversation and you are in the terminal where that agent runs.</p>
                 <p>With hooks, you choose the words and colours too, such as “Needs approval” or “Done”. See <a href="#ai-status">AI status in tabs</a>.</p>
               </div>
               <figure>
-                <img class="shot natural" src="../assets/shots/en-ai-tabs.png" width="560" height="52" loading="lazy"
-                  alt="Four tabs: claude ×2 - Working, codex - Needs approval in red, claude - Done in green, and nas with no agent" />
-                <figcaption>Each server's tab shows what its agent is doing.</figcaption>
+                <img class="shot natural" src="../assets/shots/en-ai-window.png" width="380" height="470" loading="lazy"
+                  alt="The AI Status window: dev-box claude - busy (tmux: shop), gpu-01 claude - Needs approval (tmux: api), staging claude - Done, each with its title and last exchange" />
+                <figcaption>Each tab's conversations, with their status and last exchange.</figcaption>
               </figure>
             </li>
           </ol>
@@ -143,7 +290,7 @@
             <p class="guide-lead">When Claude Code or Codex is working on several servers, the tabs show which ones are busy and which are waiting for you. Here is how to set it up, and how to show your own words and colours with hooks.</p>
 <h4>Turning it on</h4>
         <ol>
-          <li>In the app's Settings, turn on “Show AI status in tabs”.</li>
+          <li>In the app's Settings › AI Status, turn on “Show AI status in tabs”.</li>
           <li>Tabs get a second line with the status of Claude Code or Codex running in the tab's folder, such as <code>claude - busy</code>. Tabs with neither show just their name.</li>
         </ol>
         <p>A tab picks up Claude Code or Codex running in its folder, in a folder inside it, or in a folder that contains it. When there are several, it shows the one closest to the tab's folder.</p>
@@ -216,13 +363,14 @@
         <h5>From a conversation to its terminal</h5>
         <p>Choose a conversation in the AI Status window or the menu bar menu, or click a notification, and the terminal where you answer it comes to the front.</p>
         <ul>
-          <li><strong>iTerm2, with the script below</strong>: the very iTerm2 tab you opened with Open in Terminal (<kbd>⇧⌘T</kbd>) comes to the front, for servers and local folders alike.</li>
+          <li><strong>A built-in terminal</strong>: you are switched to it. For a conversation in tmux, even one started in another terminal, a built-in terminal goes into its session.</li>
+          <li><strong>iTerm2, with the script below</strong>: the very iTerm2 tab you opened with Open Terminal… › Terminal (<kbd>⇧⌘T</kbd>) comes to the front, for servers and local folders alike.</li>
           <li><strong>Terminal and other apps</strong>: the app comes to the front if it is running. It can't pick the tab, so SSHFiler shows its own tab too.</li>
-          <li>Tabs opened before SSHFiler last started, or opened by yourself, are not known, so only the app comes to the front. When you opened several from one tab, the latest one does.</li>
+          <li>For a conversation outside tmux in a tab opened before SSHFiler last started, or opened by yourself, the terminal is not known, so only the app comes to the front (the sidebar shows it faint). When you opened several from one tab, the latest one does.</li>
         </ul>
         <p>To bring iTerm2 tabs to the front, install SSHFiler's script. An App Store app can't control other apps itself; only a script you put in place can control iTerm2.</p>
         <ol>
-          <li>In Settings › Open in Terminal, choose iTerm2 as the terminal app.</li>
+          <li>In Settings › Terminal › External Terminal, choose iTerm2 as the Terminal app.</li>
           <li>Click Install Script… there, and click Install in the folder it shows. To install it by hand, save the script below as <code>~/Library/Application Scripts/com.sshfiler.app/iTerm2.applescript</code> (in Finder, press <kbd>⇧⌘G</kbd> to open that folder).</li>
           <li>Press <kbd>⇧⌘T</kbd> in a server's tab. The first time, macOS asks whether “SSHFiler” may control “iTerm”: click OK.</li>
         </ol>
@@ -445,19 +593,18 @@ exit 0</code></pre>
       <section id="toolbar">
         <div class="wrap">
           <h2>Every way in, from the toolbar.</h2>
-          <p class="section-lead">The things you do most have a button at the top of the window and a shortcut.</p>
+          <p class="section-lead">The things you do most have a button at the top of the window and a shortcut. The toolbar keeps only the buttons for what is on screen.</p>
           <figure class="strip">
-            <img src="../assets/shots/en-toolbar.png" width="1280" height="70" alt="SSHFiler's tab bar and toolbar" loading="lazy" />
+            <img src="../assets/shots/en-toolbar.png" width="1280" height="84" alt="SSHFiler's tab bar and toolbar" loading="lazy" />
           </figure>
           <ul class="tools">
             <li><i class="ico i-add"></i><b>Add a connection or folder</b><span>+ in the tab bar opens a new connection, a saved one, or a folder on this Mac.</span></li>
-            <li><i class="ico i-settings"></i><b>Settings<kbd>⌘,</kbd></b><span>Appearance, hidden files, the pasted file name and path, apps to open files with, the Terminal app.</span></li>
-            <li><i class="ico i-home"></i><b>Go to Start Folder</b><span>Takes the tree back to the folder you chose for this connection.</span></li>
-            <li><i class="ico i-refresh"></i><b>Refresh</b><span>Reads the open folders again.</span></li>
-            <li><i class="ico i-terminal"></i><b>Open in Terminal<kbd>⇧⌘T</kbd></b><span>Logs in to the server in Terminal. For a local folder, opens that folder.</span></li>
+            <li><i class="ico i-settings"></i><b>Settings<kbd>⌘,</kbd></b><span>Appearance, hidden files, the pasted file name and path, AI status, apps to open files with, the terminal.</span></li>
+            <li><i class="ico i-refresh"></i><b>Refresh<kbd>⌘R</kbd></b><span>Reads the open folders again.</span></li>
             <li><i class="ico i-link"></i><b>Open URL<kbd>⇧⌘O</kbd></b><span>Opens a URL on the server in your browser through a port forward.</span></li>
             <li><i class="ico i-paste"></i><b>Paste to Default Folder<kbd>⇧⌘V</kbd></b><span>Puts the clipboard's image or files in the paste folder and copies the path.</span></li>
             <li><i class="ico i-preview"></i><b>Show or Hide Preview<kbd>⌥⌘P</kbd></b><span>Opens and closes the preview on the right. Each tab remembers its widths and preview.</span></li>
+            <li><i class="ico i-terminal"></i><b>Terminal only, or beside the files</b><span>Takes the preview button's place while a terminal is shown: the terminal on its own, or next to the folder tree.</span></li>
           </ul>
         </div>
       </section>
@@ -471,10 +618,10 @@ exit 0</code></pre>
             <div class="wide">
               <div>
                 <h3>Every file operation, a right-click away</h3>
-                <p>New folder, copy and paste, upload and download, rename, edit, copy the full or relative path, add to Favorites, delete. Drag files in from Finder, or drag them between tabs to copy.</p>
+                <p>New folder, copy and paste, upload and download, rename, edit, copy the full or relative path, add to Favorites, edit in a terminal, delete. Drag files in from Finder, or drag them between tabs to copy.</p>
               </div>
               <img class="shot" src="../assets/shots/en-context.jpg" width="1280" height="800" loading="lazy"
-                alt="The file context menu: New Folder, Copy, Paste Here, Upload, Edit, Rename, Download, Copy Full Path, Copy Relative Path, Add to Favorites, Open in Terminal, Delete" />
+                alt="The file context menu: New Folder, Copy, Paste Here, Upload, Edit, Rename, Download, Copy Full Path, Copy Relative Path, Add to Favorites, Edit in Built-in Terminal, Edit in Terminal, Delete" />
             </div>
 
             <div class="wide">
@@ -510,18 +657,28 @@ exit 0</code></pre>
               </ul>
             </div>
             <div class="feature">
+              <h3>Terminal</h3>
+              <ul>
+                <li>Built-in terminals inside the tab, as many as you like</li>
+                <li>Start, rejoin and end tmux sessions from the sidebar</li>
+                <li>tmux splits and windows, with buttons</li>
+                <li>Fonts, colours (Green Screen, or your own), scrollback</li>
+                <li>Or open your usual app, such as Terminal or iTerm2</li>
+              </ul>
+            </div>
+            <div class="feature">
               <h3>Git and server status</h3>
               <ul>
                 <li>Branch, commit, staged, modified and untracked counts, commits ahead and behind</li>
+                <li>What <code>.gitignore</code> leaves out is faint in the tree</li>
                 <li>CPU, GPU, memory, storage and load average every few seconds (macOS and Linux servers, and this Mac)</li>
-                <li>Always shows where a tab is connected (user@host and folder)</li>
-                <li>Tabs can show what Claude Code or Codex is doing, such as working or waiting for approval (<a href="#ai-status">how to set it up</a>)</li>
+                <li>Tabs and the sidebar show what Claude Code or Codex is doing, such as working or waiting for approval (<a href="#ai-status">how to set it up</a>)</li>
               </ul>
             </div>
             <div class="feature">
               <h3>Feels right</h3>
               <ul>
-                <li>Each tab remembers its pane widths, preview and scroll position</li>
+                <li>Each tab remembers its pane widths, preview, terminal layout and scroll position</li>
                 <li>Hover a drag over a tab or folder and it springs open</li>
                 <li>Reconnects by itself. No account, no analytics, no tracking</li>
               </ul>
@@ -558,9 +715,13 @@ exit 0</code></pre>
             <dt>Do I need to install anything on the server?</dt>
             <dd>No. If you can log in with SSH, it works. Server status is read with commands the OS already has.</dd>
             <dt>Do I need to set up anything for Claude Code or Codex?</dt>
-            <dd>No. SSHFiler puts the file in place and copies its path; you paste it into the agent as usual. It works with any agent or editor. Showing the agents' status in tabs only needs turning on in Settings.</dd>
+            <dd>No. SSHFiler puts the file in place, copies its path and gives you the terminal; you paste it into the agent as usual. It works with any agent or editor. Showing the agents' status in tabs only needs turning on in Settings.</dd>
+            <dt>Do I need tmux?</dt>
+            <dd>No. The built-in terminal works without it. With tmux on the server, Built-in Terminal + tmux appears, and your work goes on on the server even when the app is closed.</dd>
+            <dt>Can I use the built-in terminal on this Mac?</dt>
+            <dd>Yes: turn on Remote Login in System Settings and add a connection to <code>localhost</code>. Tabs for a folder on this Mac have no built-in terminal (<a href="#tmux-settings">more</a>).</dd>
             <dt>Which servers are supported?</dt>
-            <dd>Any SSH server with SFTP for files and port forwarding. Server status (CPU, memory and so on) works with macOS and Linux servers.</dd>
+            <dd>Any SSH server with SFTP for files, the built-in terminal and port forwarding. Server status (CPU, memory and so on) works with macOS and Linux servers.</dd>
             <dt>Where are my passwords stored?</dt>
             <dd>Only in your Mac's Keychain. They are never sent anywhere. See the <a href="privacy.html">privacy policy</a>.</dd>
           </dl>
