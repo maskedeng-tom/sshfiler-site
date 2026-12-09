@@ -121,7 +121,7 @@
                 <h3>Back into a tmux session</h3>
                 <p>The sidebar's tmux Sessions lists the sessions running in the tab's folder. Choose one and a built-in terminal goes into it: no <code>tmux attach</code> to type.</p>
                 <p>Sessions with an agent in them are listed under Agents, and sessions a built-in terminal shows sit under that terminal. Choose an agent to go into its session.</p>
-                <p>End a session you no longer need with the <span aria-label="cross">✕</span> beside it. Whatever runs in it ends too, so you are asked first.</p>
+                <p>End a session you no longer need with the <span aria-label="cross">✕</span> beside it. Whatever runs in it ends too, so you are asked first. An agent running in a session no terminal is attached to gets the same <span aria-label="cross">✕</span>.</p>
               </div>
               <figure>
                 <img class="shot natural" src="../assets/shots/en-sidebar-agent.png" width="240" height="135" loading="lazy"
@@ -151,7 +151,7 @@
               <div class="text">
                 <h3>Edit a file in the terminal</h3>
                 <p>Edit in Built-in Terminal, in a text file's context menu, opens a built-in terminal with the file in an editor. Choose the editor in Settings › Terminal › Editor for text files (<code>$EDITOR</code>, <code>vim</code>, <code>nano</code> and so on, else <code>vi</code>).</p>
-                <p>To edit in an app on your Mac, press <kbd>⌘E</kbd> (Edit). Saving writes it back to the server.</p>
+                <p>To edit in an app on your Mac, press <kbd>⌘E</kbd> (Edit). Saving writes it back to the server. Files you are editing are listed under Editing in the sidebar; close one that was deleted on the server with the <span aria-label="cross">✕</span> beside it (if you changed it on your Mac, you choose what to do).</p>
               </div>
               <figure>
                 <img class="shot" src="../assets/shots/en-context.jpg" width="1280" height="800" loading="lazy"
@@ -311,6 +311,7 @@ bind -n WheelUpPane if -F "#{||:#{alternate_on},#{pane_in_mode},#{mouse_any_flag
         <p>Codex shows up without any setup too, as <code>codex - busy</code> (replying) or <code>codex - idle</code> (waiting for you). SSHFiler reads the conversation records Codex keeps in <code>~/.codex/sessions</code> and shows the latest conversation in the folder.</p>
         <ul>
           <li>Nothing is shown while Codex is not running (no <code>codex</code> process).</li>
+          <li>Codex running in tmux is told apart by the folder it works in, and shown under its terminal or session.</li>
           <li>Conversations not updated for 24 hours are left out.</li>
           <li>Local folder tabs need your permission once to read the <code>~/.codex</code> folder.</li>
         </ul>
@@ -678,7 +679,9 @@ exit 0</code></pre>
             <div class="feature">
               <h3>Feels right</h3>
               <ul>
-                <li>Each tab remembers its pane widths, preview, terminal layout and scroll position</li>
+                <li>Each tab remembers its pane widths (separately beside the preview and beside a terminal), preview, terminal layout and scroll position</li>
+                <li>A wide tree shows the date and time; narrower, the time for today and the date otherwise; narrower still, the size column goes</li>
+                <li>Drag over the folder path above the tree to select and copy it</li>
                 <li>Hover a drag over a tab or folder and it springs open</li>
                 <li>Reconnects by itself. No account, no analytics, no tracking</li>
               </ul>
